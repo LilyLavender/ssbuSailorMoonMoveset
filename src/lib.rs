@@ -75,14 +75,14 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 
 	param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
 	param_config::disable_villager_pocket(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), *WEAPON_KIND_LINK_SWORD_BEAM);
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_accel_max"), 0, 1.138));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, 1.138));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, 0.1));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, 1.75));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_accel_mul"), 0, 0.10978));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dash_speed"), 0, 1.865));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_y"), 0, 0.1));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_y_stable"), 0, 1.2));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_x_stable"), 0, 1.1));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, 1.2));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_x_stable"), 0, 1.1));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("damage_fly_top_air_accel_y"), 0, 0.069552));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dive_speed_y"), 0, 1.78));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_n"), 0, 14.0));
@@ -135,7 +135,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 		is_plural_message: the_csk_collection_api::BoolType::Overwrite(false), 
 		is_plural_narration: the_csk_collection_api::BoolType::Overwrite(false), 
 		is_article: the_csk_collection_api::BoolType::Overwrite(false), 
-		unk_0x112b7bb52a: the_csk_collection_api::BoolType::Overwrite(false), 
+		has_multiple_face: the_csk_collection_api::BoolType::Overwrite(false), 
 		result_pf0: the_csk_collection_api::BoolType::Overwrite(true), 
 		result_pf1: the_csk_collection_api::BoolType::Overwrite(true), 
 		result_pf2: the_csk_collection_api::BoolType::Overwrite(true), 

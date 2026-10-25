@@ -326,7 +326,7 @@ unsafe extern "C" fn palutena_expression_speciallw(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 40.0);
     if macros::is_excute(agent) {
-        VisibilityModule::set_int64(agent.module_accessor, hash40("smash_item") as i64, hash40("smash_item_none") as i64);
+        VisibilityModule::set_int64(agent.module_accessor, hash40("smash_item"), hash40("smash_item_none"));
     }
     frame(agent.lua_state_agent, 42.0);
     if macros::is_excute(agent) {
