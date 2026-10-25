@@ -69,8 +69,8 @@ unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCo
 
     let is_changing = StatusModule::is_changing(fighter.module_accessor);
     if !is_changing {
-        if fighter.global_table[0x17] != *SITUATION_KIND_GROUND {
-            if fighter.global_table[0x16] == *SITUATION_KIND_GROUND {
+        if fighter.global_table[PREV_SITUATION_KIND] != *SITUATION_KIND_GROUND {
+            if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
                 helper::FUN_7100024ec0(fighter);
             }
         } else {

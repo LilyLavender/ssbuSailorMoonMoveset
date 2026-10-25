@@ -54,7 +54,7 @@ unsafe extern "C" fn palutena_specials_main_loop(fighter: &mut L2CFighterCommon)
     if !is_changing {
         let is_end = MotionModule::is_end(fighter.module_accessor);
         if is_end {
-            if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+            if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
                 fighter.change_status(FIGHTER_STATUS_KIND_FALL.into(), false.into());
             } else {
                 fighter.change_status(FIGHTER_STATUS_KIND_WAIT.into(), false.into());
@@ -81,14 +81,14 @@ unsafe extern "C" fn palutena_specials_main_loop(fighter: &mut L2CFighterCommon)
     let motion_air = "special_air_s";
 
     if !is_changing {
-        if fighter.global_table[0x17] != *SITUATION_KIND_GROUND
-        && fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+        if fighter.global_table[PREV_SITUATION_KIND] != *SITUATION_KIND_GROUND
+        && fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
             return 0.into();
         }
     }
 
     let mut change_mot = "";
-    if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+    if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         fighter.set_situation(SITUATION_KIND_AIR.into());
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_AIR_STOP);

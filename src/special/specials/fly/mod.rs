@@ -46,7 +46,7 @@ unsafe extern "C" fn palutena_tiara_fly_main(weapon: &mut L2CWeaponCommon) -> L2
     PostureModule::set_scale(weapon.module_accessor, 0.8, false);
     
     // Assign substatus
-    weapon.global_table[0x15].assign(&L2CValue::Ptr(palutena_tiara_fly_substatus as *const () as _));
+    weapon.global_table[SUB_STATUS].assign(&L2CValue::Ptr(palutena_tiara_fly_substatus as *const () as _));
     
     // Fastshift
     weapon.fastshift(L2CValue::Ptr(palutena_tiara_fly_main_loop as *const () as _))

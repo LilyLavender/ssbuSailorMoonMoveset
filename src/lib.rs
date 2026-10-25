@@ -24,6 +24,7 @@ use {
     smash_script::*,
     smashline::{*, Priority::*}
 };
+use table_const::*;
 
 pub static mut FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA : i32 = 0x9;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_DISABLE_AIR_SPECIAL_HI : i32 = 0x200000EB;

@@ -2,7 +2,7 @@ use super::*;
 
 unsafe extern "C" fn palutena_frame(fighter: &mut L2CFighterCommon) {
     if is_moon(fighter.module_accessor) {
-        let situation_kind = fighter.global_table[0x16].get_i32();
+        let situation_kind = fighter.global_table[SITUATION_KIND].get_i32();
         let status_kind = StatusModule::status_kind(fighter.module_accessor);
         if [*SITUATION_KIND_GROUND, *SITUATION_KIND_CLIFF].contains(&situation_kind)
         || [*FIGHTER_STATUS_KIND_REBIRTH, *FIGHTER_STATUS_KIND_DEAD, *FIGHTER_STATUS_KIND_LANDING].contains(&status_kind) {

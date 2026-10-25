@@ -1,7 +1,7 @@
 use super::*;
 
 pub unsafe extern "C" fn FUN_7100024ec0(fighter: &mut L2CFighterCommon) {
-    if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+    if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_AIR_STOP);
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         let is_continue_mot = WorkModule::is_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
@@ -25,7 +25,7 @@ pub unsafe extern "C" fn FUN_7100024ec0(fighter: &mut L2CFighterCommon) {
 }
 
 pub unsafe extern "C" fn FUN_71000260f0(fighter: &mut L2CFighterCommon) {
-    if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+    if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         let is_continue_mot = WorkModule::is_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         if !is_continue_mot {
@@ -47,7 +47,7 @@ pub unsafe extern "C" fn FUN_71000260f0(fighter: &mut L2CFighterCommon) {
 }
 
 pub unsafe extern "C" fn FUN_71000260f01(fighter: &mut L2CFighterCommon) {
-    if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+    if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         let is_continue_mot = WorkModule::is_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         if !is_continue_mot {

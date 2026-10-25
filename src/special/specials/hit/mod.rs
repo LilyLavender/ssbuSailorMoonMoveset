@@ -25,7 +25,7 @@ unsafe extern "C" fn palutena_tiara_hit_main(weapon: &mut L2CWeaponCommon) -> L2
 
 unsafe extern "C" fn palutena_tiara_hit_main_loop(weapon: &mut L2CWeaponCommon) -> L2CValue {
     // If at least one frame into hit status, kill projectile
-    let status_frame = weapon.global_table[0xe].get_f32();
+    let status_frame = weapon.global_table[STATUS_FRAME].get_f32();
     if status_frame > 1.0 {
         notify_event_msc_cmd!(weapon, Hash40::new("wn_msc_cmd_self_wn_remove"));
     }

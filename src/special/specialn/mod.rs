@@ -82,7 +82,7 @@ unsafe extern "C" fn FUN_7100009d40(fighter: &mut L2CFighterCommon) {
     //let special_n_speed_x_mul = WorkModule::get_param_float(fighter.module_accessor, Hash40::new("param_special_n"), Hash40::new("special_n_speed_x_mul"));
     //sum_speed_x = sum_speed_x * special_n_speed_x_mul;
 
-    let energy_reset_type = if fighter.global_table[0x16] == *SITUATION_KIND_AIR { *ENERGY_STOP_RESET_TYPE_AIR } else { *ENERGY_STOP_RESET_TYPE_GROUND };
+    let energy_reset_type = if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_AIR { *ENERGY_STOP_RESET_TYPE_AIR } else { *ENERGY_STOP_RESET_TYPE_GROUND };
 
     fighter.clear_lua_stack();
     fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
