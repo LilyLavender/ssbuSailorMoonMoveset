@@ -26,7 +26,8 @@ use {
 };
 use table_const::*;
 
-pub static mut FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA : i32 = 0x9;
+pub static mut FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA : i32 = -1;
+pub static mut WEAPON_KIND_PALUTENA_TIARA : i32 = -1;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_DISABLE_AIR_SPECIAL_HI : i32 = 0x200000EB;
 pub const FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_LOOP : i32 = 0x1E4;
 pub const FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END : i32 = 0x1E3;
@@ -75,7 +76,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     }
 
 	param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
-	param_config::disable_villager_pocket(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), *WEAPON_KIND_LINK_SWORD_BEAM);
+	param_config::disable_villager_pocket(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), unsafe { WEAPON_KIND_PALUTENA_TIARA });
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, 1.138));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, 0.1));
 	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, 1.75));
@@ -323,7 +324,9 @@ pub fn main() {
     }
 
 	unsafe {
-		FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA += smashline::clone_weapon("link", *WEAPON_KIND_LINK_SWORD_BEAM, "palutena", "tiara", false);
+		let tiara = smashline::clone_weapon("palutena", "tiara", *WEAPON_KIND_LINK_SWORD_BEAM, false);
+		FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA = tiara.generate_id;
+		WEAPON_KIND_PALUTENA_TIARA = tiara.weapon_id;
 	}
 	
 	aerials::install();
