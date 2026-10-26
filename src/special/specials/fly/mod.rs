@@ -76,7 +76,7 @@ unsafe extern "C" fn palutena_tiara_fly_main_loop(weapon: &mut L2CWeaponCommon) 
     0.into()
 }
 
-unsafe extern "C" fn palutena_tiara_fly_end(weapon: &mut L2CWeaponCommon) -> L2CValue {
+unsafe extern "C" fn palutena_tiara_fly_end(_weapon: &mut L2CWeaponCommon) -> L2CValue {
     0.into()
 }
 

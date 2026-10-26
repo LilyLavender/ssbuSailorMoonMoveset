@@ -32,7 +32,7 @@ unsafe extern "C" fn palutena_tiara_vanish_main_loop(weapon: &mut L2CWeaponCommo
     0.into()
 }
 
-unsafe extern "C" fn palutena_tiara_vanish_end(weapon: &mut L2CWeaponCommon) -> L2CValue {
+unsafe extern "C" fn palutena_tiara_vanish_end(_weapon: &mut L2CWeaponCommon) -> L2CValue {
     0.into()
 }
 

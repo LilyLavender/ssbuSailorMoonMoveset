@@ -87,7 +87,7 @@ unsafe extern "C" fn palutena_specials_main_loop(fighter: &mut L2CFighterCommon)
         }
     }
 
-    let mut change_mot = "";
+    let change_mot;
     if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         fighter.set_situation(SITUATION_KIND_AIR.into());
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));

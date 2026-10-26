@@ -16,7 +16,7 @@ unsafe extern "C" fn palutena_tiara_effect_fly(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn palutena_tiara_sound_fly(agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_tiara_sound_fly(_agent: &mut L2CAgentBase) {}
 
 unsafe extern "C" fn palutena_tiara_effect_hit(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
@@ -25,9 +25,9 @@ unsafe extern "C" fn palutena_tiara_effect_hit(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn palutena_tiara_sound_hit(agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_tiara_sound_hit(_agent: &mut L2CAgentBase) {}
 
-unsafe extern "C" fn palutena_tiara_sound_vanish(agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_tiara_sound_vanish(_agent: &mut L2CAgentBase) {}
 
 pub fn install() {
     Agent::new("palutena_tiara")

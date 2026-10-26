@@ -76,7 +76,7 @@ unsafe extern "C" fn palutena_effect_attackairn(agent: &mut L2CAgentBase) {
 	}
 }
 
-unsafe extern "C" fn palutena_sound_attackairn(agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_sound_attackairn(_agent: &mut L2CAgentBase) {}
 
 unsafe extern "C" fn palutena_game_attackairf(agent: &mut L2CAgentBase) {
 	frame(agent.lua_state_agent, 4.0);
@@ -192,7 +192,7 @@ unsafe extern "C" fn palutena_effect_attackairhi(agent: &mut L2CAgentBase) {
 	}
 }
 
-unsafe extern "C" fn palutena_sound_attackairhi(agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_sound_attackairhi(_agent: &mut L2CAgentBase) {}
 
 pub fn install() {
     Agent::new("palutena")

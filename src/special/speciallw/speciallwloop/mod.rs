@@ -49,7 +49,6 @@ unsafe extern "C" fn palutena_speciallwloop_main(fighter: &mut L2CFighterCommon)
 }
 
 unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let facing = PostureModule::lr(fighter.module_accessor);
     let is_off_button_special = ControlModule::check_button_off(fighter.module_accessor, *CONTROL_PAD_BUTTON_SPECIAL);
     if is_off_button_special {
         let charge_frame = WorkModule::get_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
