@@ -29,17 +29,9 @@ unsafe extern "C" fn palutena_tiara_fly_main(weapon: &mut L2CWeaponCommon) -> L2
     let speed_x: f32 = if facing == 1.0 { TIARA_SPEED } else { -TIARA_SPEED };
     let brake_x: f32 = if facing == 1.0 { -TIARA_BRAKE } else { TIARA_BRAKE };
     
-    weapon.agent.clear_lua_stack();
-    weapon.agent.push_lua_stack(&mut L2CValue::new_int(*WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL as u64));
-    weapon.agent.push_lua_stack(&mut L2CValue::new_num(speed_x));
-    weapon.agent.push_lua_stack(&mut L2CValue::new_num(0.0));
-    sv_kinetic_energy::set_speed(weapon.lua_state_agent);
+    sv_kinetic_energy!(set_speed, weapon, *WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL, speed_x, 0.0);
     
-    weapon.agent.clear_lua_stack();
-    weapon.agent.push_lua_stack(&mut L2CValue::new_int(*WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL as u64));
-    weapon.agent.push_lua_stack(&mut L2CValue::new_num(brake_x));
-    weapon.agent.push_lua_stack(&mut L2CValue::new_num(0.0));
-    sv_kinetic_energy::set_accel(weapon.lua_state_agent);
+    sv_kinetic_energy!(set_accel, weapon, *WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL, brake_x, 0.0);
     
     // Set scale
     PostureModule::set_scale(weapon.module_accessor, TIARA_SCALE, false);

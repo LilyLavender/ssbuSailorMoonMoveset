@@ -78,64 +78,24 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
         let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         let sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         if situation != SITUATION_KIND_AIR {
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_int(*ENERGY_STOP_RESET_TYPE_GROUND as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::reset_energy(fighter.lua_state_agent);
+            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, *ENERGY_STOP_RESET_TYPE_GROUND, 0.0, 0.0, 0.0, 0.0, 0.0);
 
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::set_stable_speed(fighter.lua_state_agent);
+            sv_kinetic_energy!(set_stable_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
             
             KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_STOP);
             KineticUtility::clear_unable_energy(*FIGHTER_KINETIC_ENERGY_ID_GRAVITY, fighter.module_accessor);
             WorkModule::set_int(fighter.module_accessor, *SITUATION_KIND_GROUND, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
         } else {
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_int(*ENERGY_STOP_RESET_TYPE_AIR as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(sum_speed_x));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::reset_energy(fighter.lua_state_agent);
+            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, *ENERGY_STOP_RESET_TYPE_AIR, sum_speed_x, 0.0, 0.0, 0.0, 0.0);
             
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::set_accel(fighter.lua_state_agent);
+            sv_kinetic_energy!(set_accel, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
 
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(SPECIAL_LW_BRAKE_X));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::set_brake(fighter.lua_state_agent);
+            sv_kinetic_energy!(set_brake, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, SPECIAL_LW_BRAKE_X, 0.0);
 
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::set_stable_speed(fighter.lua_state_agent);
+            sv_kinetic_energy!(set_stable_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
 
             KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_STOP);
-            fighter.clear_lua_stack();
-            fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_GRAVITY as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_int(*ENERGY_GRAVITY_RESET_TYPE_GRAVITY as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(sum_speed_y));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
-            sv_kinetic_energy::reset_energy(fighter.lua_state_agent);
+            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY, *ENERGY_GRAVITY_RESET_TYPE_GRAVITY, 0.0, sum_speed_y, 0.0, 0.0, 0.0);
 
             KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY);
             WorkModule::set_int(fighter.module_accessor, *SITUATION_KIND_AIR, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
