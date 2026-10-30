@@ -50,9 +50,6 @@ unsafe extern "C" fn palutena_effect_specialairn(agent: &mut L2CAgentBase) {
 
 // STATUS
 unsafe extern "C" fn palutena_specialn_init(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Init, fighter, *FIGHTER_STATUS_KIND_SPECIAL_N)(fighter);
-    }
     FUN_7100009d40(fighter);
 
     sv_kinetic_energy!(set_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_CONTROL, 0.0, 0.0);
@@ -82,9 +79,6 @@ unsafe extern "C" fn FUN_7100009d40(fighter: &mut L2CFighterCommon) {
 }
 
 unsafe extern "C" fn palutena_specialn_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_N)(fighter);
-    }
     fighter.sub_status_pre_SpecialNCommon();
     StatusModule::init_settings(
         fighter.module_accessor, 
@@ -115,10 +109,11 @@ unsafe extern "C" fn palutena_specialn_pre(fighter: &mut L2CFighterCommon) -> L2
 
 pub fn install() {
     Agent::new("palutena")
-        .game_acmd("game_specialn_moon", palutena_game_specialn, Default)
-        .effect_acmd("effect_specialn_moon", palutena_effect_specialn, Default)
-        .game_acmd("game_specialairn_moon", palutena_game_specialn, Default)
-        .effect_acmd("effect_specialairn_moon", palutena_effect_specialairn, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_specialn", palutena_game_specialn, Default)
+        .effect_acmd("effect_specialn", palutena_effect_specialn, Default)
+        .game_acmd("game_specialairn", palutena_game_specialn, Default)
+        .effect_acmd("effect_specialairn", palutena_effect_specialairn, Default)
         .status(Init, *FIGHTER_STATUS_KIND_SPECIAL_N, palutena_specialn_init)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_N, palutena_specialn_pre)
         .install();

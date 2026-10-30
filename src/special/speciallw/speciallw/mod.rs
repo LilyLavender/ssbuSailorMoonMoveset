@@ -1,9 +1,6 @@
 use super::*;
 
 unsafe extern "C" fn palutena_speciallw_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),  
@@ -32,9 +29,6 @@ unsafe extern "C" fn palutena_speciallw_pre(fighter: &mut L2CFighterCommon) -> L
 }
 
 unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Init, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
     let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
     let mut sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
     let final_speed_x = sum_speed_x * SPECIAL_LW_START_SPEED_X_MUL;
@@ -74,9 +68,6 @@ unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> 
 }
 
 unsafe extern "C" fn palutena_speciallw_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
     WorkModule::off_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
     WorkModule::off_flag(fighter.module_accessor, FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_TRANS_LOOP);
     helper::FUN_71000260f0(fighter);
@@ -110,9 +101,6 @@ unsafe extern "C" fn palutena_speciallw_main_loop(fighter: &mut L2CFighterCommon
 }
 
 unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Exec, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
     let situation_prev = WorkModule::get_int(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
     let situation = StatusModule::situation_kind(fighter.module_accessor);
     if situation != situation_prev {
@@ -145,17 +133,11 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
     return 0.into();
 }
 
-unsafe extern "C" fn palutena_speciallw_exit(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Exit, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
+unsafe extern "C" fn palutena_speciallw_exit(_fighter: &mut L2CFighterCommon) -> L2CValue {
     0.into()
 }
 
-unsafe extern "C" fn palutena_speciallw_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(End, fighter, *FIGHTER_STATUS_KIND_SPECIAL_LW)(fighter);
-    }
+unsafe extern "C" fn palutena_speciallw_end(_fighter: &mut L2CFighterCommon) -> L2CValue {
     0.into()
 }
 
@@ -246,15 +228,16 @@ unsafe extern "C" fn palutena_expression_speciallw(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
+        .set_costume(marked_costumes())
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_pre)
         .status(Init, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_init)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_main)
         .status(Exec, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_exec)
         .status(Exit, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_exit)
         .status(End, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_end)
-        .game_acmd("game_speciallw_moon", palutena_game_speciallw, Default)
-        .effect_acmd("effect_speciallw_moon", palutena_effect_speciallw, Default)
-        .sound_acmd("sound_speciallw_moon", palutena_sound_speciallw, Default)
-        .expression_acmd("expression_speciallw_moon", palutena_expression_speciallw, Default)
+        .game_acmd("game_speciallw", palutena_game_speciallw, Default)
+        .effect_acmd("effect_speciallw", palutena_effect_speciallw, Default)
+        .sound_acmd("sound_speciallw", palutena_sound_speciallw, Default)
+        .expression_acmd("expression_speciallw", palutena_expression_speciallw, Default)
         .install();
 }

@@ -1,9 +1,6 @@
 use super::*;
 
 unsafe extern "C" fn palutena_speciallw_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),  
@@ -31,17 +28,11 @@ unsafe extern "C" fn palutena_speciallw_pre(fighter: &mut L2CFighterCommon) -> L
     0.into()
 }
 
-unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Init, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
+unsafe extern "C" fn palutena_speciallw_init(_fighter: &mut L2CFighterCommon) -> L2CValue {
     return 0.into();
 }
 
 unsafe extern "C" fn palutena_speciallw_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
     helper::FUN_71000260f01(fighter);
     fighter.sub_shift_status_main(L2CValue::Ptr(palutena_speciallw_main_loop as *const () as _))
 }
@@ -69,9 +60,6 @@ unsafe extern "C" fn palutena_speciallw_main_loop(fighter: &mut L2CFighterCommon
 }
 
 unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Exec, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
     let situation_prev = WorkModule::get_int(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
     let situation = StatusModule::situation_kind(fighter.module_accessor);
     if situation != situation_prev {
@@ -104,22 +92,17 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
     return 0.into();
 }
 
-unsafe extern "C" fn palutena_speciallw_exit(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Exit, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
+unsafe extern "C" fn palutena_speciallw_exit(_fighter: &mut L2CFighterCommon) -> L2CValue {
     0.into()
 }
 
-unsafe extern "C" fn palutena_speciallw_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(End, fighter, *FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_ATTACK)(fighter);
-    }
+unsafe extern "C" fn palutena_speciallw_end(_fighter: &mut L2CFighterCommon) -> L2CValue {
     0.into()
 }
 
 pub fn install() {
     Agent::new("palutena")
+        .set_costume(marked_costumes())
         .status(Pre, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_pre)
         .status(Init, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_init)
         .status(Main, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_main)

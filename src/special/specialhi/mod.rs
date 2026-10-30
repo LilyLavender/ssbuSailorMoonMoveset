@@ -1,9 +1,6 @@
 use super::*;
 
 unsafe extern "C" fn palutena_specialhi_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_HI)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),
@@ -31,17 +28,11 @@ unsafe extern "C" fn palutena_specialhi_pre(fighter: &mut L2CFighterCommon) -> L
     return 0.into();
 }
 
-unsafe extern "C" fn palutena_specialhi_init(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Init, fighter, *FIGHTER_STATUS_KIND_SPECIAL_HI)(fighter);
-    }
+unsafe extern "C" fn palutena_specialhi_init(_fighter: &mut L2CFighterCommon) -> L2CValue {
     0.into()
 }
 
 unsafe extern "C" fn palutena_specialhi_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_HI)(fighter);
-    }
     WorkModule::set_int64(fighter.module_accessor, hash40("special_hi"), *FIGHTER_STATUS_SUPER_JUMP_PUNCH_WORK_INT_MOTION_KIND);
     WorkModule::set_int64(fighter.module_accessor, hash40("special_air_hi"), *FIGHTER_STATUS_SUPER_JUMP_PUNCH_WORK_INT_MOTION_KIND_AIR);
     WorkModule::set_float(fighter.module_accessor, SPECIAL_HI_LR_STICK_X, *FIGHTER_STATUS_SUPER_JUMP_PUNCH_WORK_FLOAT_CONST_LR_STICK_X);
@@ -72,9 +63,6 @@ unsafe extern "C" fn palutena_specialhi_main_loop(fighter: &mut L2CFighterCommon
 }
 
 unsafe extern "C" fn palutena_specialhi_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(End, fighter, *FIGHTER_STATUS_KIND_SPECIAL_HI)(fighter);
-    }
     fighter.super_jump_punch_end(L2CValue::Ptr(L2CFighterCommon_super_jump_punch_reset_common_condition as *const () as _));
     ArticleModule::remove_exist(fighter.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_GODWING, ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
     return 0.into();
@@ -210,17 +198,18 @@ unsafe extern "C" fn palutena_game_specialairhi(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
+        .set_costume(marked_costumes())
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_pre)
         .status(Init, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_init)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_main)
         .status(End, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_end)
-        .game_acmd("game_specialhi_moon", palutena_game_specialhi, Default)
-        .effect_acmd("effect_specialhi_moon", palutena_effect_specialhi, Default)
-        .sound_acmd("sound_specialhi_moon", palutena_sound_specialhi, Default)
-        .expression_acmd("expression_specialhi_moon", palutena_expression_specialhi, Default)
-        .game_acmd("game_specialairhi_moon", palutena_game_specialairhi, Default)
-        .effect_acmd("effect_specialairhi_moon", palutena_effect_specialhi, Default)
-        .sound_acmd("sound_specialairhi_moon", palutena_sound_specialhi, Default)
-        .expression_acmd("expression_specialairhi_moon", palutena_expression_specialhi, Default)
+        .game_acmd("game_specialhi", palutena_game_specialhi, Default)
+        .effect_acmd("effect_specialhi", palutena_effect_specialhi, Default)
+        .sound_acmd("sound_specialhi", palutena_sound_specialhi, Default)
+        .expression_acmd("expression_specialhi", palutena_expression_specialhi, Default)
+        .game_acmd("game_specialairhi", palutena_game_specialairhi, Default)
+        .effect_acmd("effect_specialairhi", palutena_effect_specialhi, Default)
+        .sound_acmd("sound_specialairhi", palutena_sound_specialhi, Default)
+        .expression_acmd("expression_specialairhi", palutena_expression_specialhi, Default)
         .install();
 }

@@ -29,6 +29,7 @@ unsafe extern "C" fn palutena_game_throwlw(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
-        .game_acmd("game_throwlw_moon", palutena_game_throwlw, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_throwlw", palutena_game_throwlw, Default)
         .install();
 }

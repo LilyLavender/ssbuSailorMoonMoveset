@@ -70,9 +70,10 @@ unsafe extern "C" fn palutena_sound_attackhi4(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
-        .game_acmd("game_attackhi4_moon", palutena_game_attackhi4, Default)
-        .effect_acmd("effect_attackhi4_moon", palutena_effect_attackhi4, Default)
-        .effect_acmd("effect_attackhi4charge_moon", palutena_effect_attackhi4charge, Default)
-        .sound_acmd("sound_attackhi4_moon", palutena_sound_attackhi4, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_attackhi4", palutena_game_attackhi4, Default)
+        .effect_acmd("effect_attackhi4", palutena_effect_attackhi4, Default)
+        .effect_acmd("effect_attackhi4charge", palutena_effect_attackhi4charge, Default)
+        .sound_acmd("sound_attackhi4", palutena_sound_attackhi4, Default)
         .install();
 }

@@ -196,16 +196,17 @@ unsafe extern "C" fn palutena_sound_attackairhi(_agent: &mut L2CAgentBase) {}
 
 pub fn install() {
     Agent::new("palutena")
-        .game_acmd("game_attackairn_moon", palutena_game_attackairn, Default)
-        .effect_acmd("effect_attackairn_moon", palutena_effect_attackairn, Default)
-        .sound_acmd("sound_attackairn_moon", palutena_sound_attackairn, Default)
-        .game_acmd("game_attackairf_moon", palutena_game_attackairf, Default)
-        .game_acmd("game_attackairb_moon", palutena_game_attackairb, Default)
-        .effect_acmd("effect_attackairb_moon", palutena_effect_attackairb, Default)
-        .sound_acmd("sound_attackairb_moon", palutena_sound_attackairb, Default)
-        .expression_acmd("expression_attackairb_moon", palutena_expression_attackairb, Default)
-        .game_acmd("game_attackairhi_moon", palutena_game_attackairhi, Default)
-        .effect_acmd("effect_attackairhi_moon", palutena_effect_attackairhi, Default)
-        .sound_acmd("sound_attackairhi_moon", palutena_sound_attackairhi, Default)
+        .set_costume(marked_costumes())
+        .game_acmd("game_attackairn", palutena_game_attackairn, Default)
+        .effect_acmd("effect_attackairn", palutena_effect_attackairn, Default)
+        .sound_acmd("sound_attackairn", palutena_sound_attackairn, Default)
+        .game_acmd("game_attackairf", palutena_game_attackairf, Default)
+        .game_acmd("game_attackairb", palutena_game_attackairb, Default)
+        .effect_acmd("effect_attackairb", palutena_effect_attackairb, Default)
+        .sound_acmd("sound_attackairb", palutena_sound_attackairb, Default)
+        .expression_acmd("expression_attackairb", palutena_expression_attackairb, Default)
+        .game_acmd("game_attackairhi", palutena_game_attackairhi, Default)
+        .effect_acmd("effect_attackairhi", palutena_effect_attackairhi, Default)
+        .sound_acmd("sound_attackairhi", palutena_sound_attackairhi, Default)
         .install();
 }

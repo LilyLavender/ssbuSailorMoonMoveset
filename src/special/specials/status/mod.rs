@@ -1,17 +1,11 @@
 use super::*;
 
 // STATUS
-unsafe extern "C" fn palutena_specials_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(End, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
+unsafe extern "C" fn palutena_specials_end(_fighter: &mut L2CFighterCommon) -> L2CValue {
     return 0.into();
 }
 
 unsafe extern "C" fn palutena_specials_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),  
@@ -40,9 +34,6 @@ unsafe extern "C" fn palutena_specials_pre(fighter: &mut L2CFighterCommon) -> L2
 }
 
 unsafe extern "C" fn palutena_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     PostureModule::set_stick_lr(fighter.module_accessor, 0.0);
     PostureModule::update_rot_y_lr(fighter.module_accessor);
     fighter.sub_shift_status_main(L2CValue::Ptr(palutena_specials_main_loop as *const () as _))
@@ -133,6 +124,8 @@ unsafe extern "C" fn palutena_game_specialairs(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn palutena_effect_specials(_agent: &mut L2CAgentBase) {}
+
 unsafe extern "C" fn palutena_expression_specials(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         slope!(agent, *MA_MSC_CMD_SLOPE_SLOPE, *SLOPE_STATUS_LR);
@@ -142,13 +135,16 @@ unsafe extern "C" fn palutena_expression_specials(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
+        .set_costume(marked_costumes())
         .status(End, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_end)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_pre)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_main)
-        .game_acmd("game_specials_moon", palutena_game_specials, Default)
-        .game_acmd("game_specialairs_moon", palutena_game_specialairs, Default)
-        .expression_acmd("expression_specials_moon", palutena_expression_specials, Default)
-        .expression_acmd("expression_specialairs_moon", palutena_expression_specials, Default)
+        .game_acmd("game_specials", palutena_game_specials, Default)
+        .game_acmd("game_specialairs", palutena_game_specialairs, Default)
+        .expression_acmd("expression_specials", palutena_expression_specials, Default)
+        .expression_acmd("expression_specialairs", palutena_expression_specials, Default)
+        .effect_acmd("effect_specials", palutena_effect_specials, Default)
+        .effect_acmd("effect_specialairs", palutena_effect_specials, Default)
         .install();
 }
 
