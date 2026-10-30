@@ -1,0 +1,41 @@
+use super::*;
+
+// Moon
+pub const ATTACK_AIR_F_ANGLE_MIN: i32 = 20;                 // Range for launch angles on fair (deg)
+pub const ATTACK_AIR_F_ANGLE_MAX: i32 = 70;                 // ^
+pub const SPECIAL_HI_LR_STICK_X: f32 = 0.25;                // Stick x needed to turn around at the start of the move
+pub const SPECIAL_HI_DIR_STICK_X: f32 = 0.625;              // Stick x needed to angle sideways
+pub const SPECIAL_HI_DIR_MUL: f32 = 18.0;                   // Strength of the sideways angle when the stick is held past DIR_STICK_X
+pub const SPECIAL_HI_PASS_MUL: f32 = 0.65;                  // i forgor
+pub const SPECIAL_HI_AIR_ACCEL_Y: f32 = 0.5;                // Gravity applied while rising
+pub const SPECIAL_HI_AIR_START_X_MUL: f32 = 0.66;           // Multiplier on x speed at the start of the aerial version
+pub const SPECIAL_HI_AIR_PASS_MUL: f32 = 0.78;              // i forgor
+pub const SPECIAL_HI_FALL_X_MUL: f32 = 0.4;                 // Multiplier on x speed on fall
+pub const SPECIAL_HI_LANDING_FRAME: i32 = 36;               // Landing lag
+pub const SPECIAL_LW_START_SPEED_X_MUL: f32 = 0.8;          // Multiplier on the x speed carried into the move
+pub const SPECIAL_LW_BRAKE_X: f32 = 0.02;                   // Horizontal decel
+pub const SPECIAL_LW_CHARGE_PARALYZE_FRAME: i32 = 60;       // Frames of charge needed to paralyze
+pub const SPECIAL_LW_CHARGE_FRAME_MAX: i32 = 180;           // Frames of charge before the move is automatically released
+pub const SPECIAL_LW_END_MOTION_START_FRAME: f32 = 8.0;     // Frame of release animation to resume from after charging
+
+// Tiara
+pub const TIARA_LIFE: i32 = 180;    // Life
+pub const TIARA_SPEED: f32 = 2.8;   // Initial speed x
+pub const TIARA_BRAKE: f32 = 0.05;  // Horizontal decel for a parabolic path
+pub const TIARA_SCALE: f32 = 0.8;   // Model scale
+
+// Params
+pub const PARAM_WALK_SPEED_MAX: f32 = 1.138;
+pub const PARAM_GROUND_BRAKE: f32 = 0.1;
+pub const PARAM_RUN_SPEED_MAX: f32 = 1.75;
+pub const PARAM_RUN_ACCEL_MUL: f32 = 0.10978;
+pub const PARAM_DASH_SPEED: f32 = 1.865;
+pub const PARAM_AIR_ACCEL_Y: f32 = 0.1;
+pub const PARAM_AIR_SPEED_Y_STABLE: f32 = 1.2;
+pub const PARAM_AIR_SPEED_X_STABLE: f32 = 1.1;
+pub const PARAM_DAMAGE_FLY_TOP_AIR_ACCEL_Y: f32 = 0.069552;
+pub const PARAM_DIVE_SPEED_Y: f32 = 1.78;
+pub const PARAM_LANDING_ATTACK_AIR_FRAME_N: f32 = 14.0;
+pub const PARAM_LANDING_ATTACK_AIR_FRAME_B: f32 = 12.0;
+pub const PARAM_LANDING_ATTACK_AIR_FRAME_HI: f32 = 8.0;
+pub const PARAM_WEIGHT: f32 = 89.0;

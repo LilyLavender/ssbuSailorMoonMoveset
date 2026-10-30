@@ -37,9 +37,7 @@ unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> 
     }
     let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
     let mut sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
-    let special_n_start_spd_x_mul = 0.8;
-    let final_speed_x = sum_speed_x * special_n_start_spd_x_mul;
-    let special_n_brake_spd_x = 0.02;
+    let final_speed_x = sum_speed_x * SPECIAL_LW_START_SPEED_X_MUL;
     let situation_kind = StatusModule::situation_kind(fighter.module_accessor);
     if situation_kind != *SITUATION_KIND_AIR {
         fighter.clear_lua_stack();
@@ -60,7 +58,7 @@ unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> 
 
         fighter.clear_lua_stack();
         fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-        fighter.push_lua_stack(&mut L2CValue::new_num(special_n_brake_spd_x));
+        fighter.push_lua_stack(&mut L2CValue::new_num(SPECIAL_LW_BRAKE_X));
         fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
         sv_kinetic_energy::set_brake(fighter.lua_state_agent);
 
@@ -91,7 +89,7 @@ unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> 
 
         fighter.clear_lua_stack();
         fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-        fighter.push_lua_stack(&mut L2CValue::new_num(special_n_brake_spd_x));
+        fighter.push_lua_stack(&mut L2CValue::new_num(SPECIAL_LW_BRAKE_X));
         fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
         sv_kinetic_energy::set_brake(fighter.lua_state_agent);
 
@@ -168,7 +166,6 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
     if situation != situation_prev {
         let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         let sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
-        let special_n_brake_spd_x = 0.02;
         if situation != SITUATION_KIND_AIR {
             fighter.clear_lua_stack();
             fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
@@ -208,7 +205,7 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
 
             fighter.clear_lua_stack();
             fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(special_n_brake_spd_x));
+            fighter.push_lua_stack(&mut L2CValue::new_num(SPECIAL_LW_BRAKE_X));
             fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
             sv_kinetic_energy::set_brake(fighter.lua_state_agent);
 
@@ -257,7 +254,8 @@ unsafe extern "C" fn palutena_game_speciallw(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 15.0);
     if macros::is_excute(agent) {
-        if 60 > WorkModule::get_int(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW) {
+        let charge_frame = WorkModule::get_int(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
+        if charge_frame < SPECIAL_LW_CHARGE_PARALYZE_FRAME {
             macros::ATTACK(agent, 0, 0, Hash40::new("havel"), 10.0, 361, 55, 0, 40, 2.7, 0.0, -0.3, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_PUNCH, *ATTACK_REGION_OBJECT);
             macros::ATTACK(agent, 1, 0, Hash40::new("havel"), 10.0, 361, 55, 0, 40, 2.7, 0.0, 3.0, 0.0, None, None, None, 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_PUNCH, *ATTACK_REGION_OBJECT);
             macros::ATTACK(agent, 2, 0, Hash40::new("havel"), 10.0, 361, 58, 0, 45, 3.8, 0.0, 8.5, 0.0, None, None, None, 1.1, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_PUNCH, *ATTACK_REGION_OBJECT);    

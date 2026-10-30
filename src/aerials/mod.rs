@@ -85,7 +85,7 @@ unsafe extern "C" fn palutena_game_attackairf(agent: &mut L2CAgentBase) {
 	}
 	frame(agent.lua_state_agent, 9.0);
 	if macros::is_excute(agent) {
-		let deg = smash::app::sv_math::rand(hash40("agent"), 50) as u64 + 20;
+		let deg = smash::app::sv_math::rand(hash40("agent"), ATTACK_AIR_F_ANGLE_MAX - ATTACK_AIR_F_ANGLE_MIN) as u64 + ATTACK_AIR_F_ANGLE_MIN as u64;
 		macros::ATTACK(agent, 0, 0, Hash40::new("top"), 11.0, deg, 80, 0, 30, 6.5, 0.0, 6.9, 9.0, Some(0.0), Some(6.9), Some(15.0), 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 3, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_MAGIC, *ATTACK_REGION_KICK);
 	}
 	frame(agent.lua_state_agent, 12.0);

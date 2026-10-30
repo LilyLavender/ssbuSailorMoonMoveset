@@ -51,7 +51,7 @@ pub unsafe extern "C" fn FUN_71000260f01(fighter: &mut L2CFighterCommon) {
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         let is_continue_mot = WorkModule::is_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         if !is_continue_mot {
-            MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_lw"), 8.0, 1.0, false, 0.0, false, false);
+            MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_lw"), SPECIAL_LW_END_MOTION_START_FRAME, 1.0, false, 0.0, false, false);
             WorkModule::on_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         } else {
             MotionModule::change_motion_inherit_frame(fighter.module_accessor, Hash40::new("special_lw"), -1.0, 1.0, 0.0, false, false);
@@ -60,7 +60,7 @@ pub unsafe extern "C" fn FUN_71000260f01(fighter: &mut L2CFighterCommon) {
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_GROUND_CLIFF_STOP));
         let is_continue_mot = WorkModule::is_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         if !is_continue_mot {
-            MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_lw"), 8.0, 1.0, false, 0.0, false, false);
+            MotionModule::change_motion(fighter.module_accessor, Hash40::new("special_lw"), SPECIAL_LW_END_MOTION_START_FRAME, 1.0, false, 0.0, false, false);
             WorkModule::on_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
         } else {
             MotionModule::change_motion_inherit_frame(fighter.module_accessor, Hash40::new("special_lw"), -1.0, 1.0, 0.0, false, false);

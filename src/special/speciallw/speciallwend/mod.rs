@@ -77,7 +77,6 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
     if situation != situation_prev {
         let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
         let sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
-        let special_n_brake_spd_x = 0.02;
         if situation != SITUATION_KIND_AIR {
             fighter.clear_lua_stack();
             fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
@@ -117,7 +116,7 @@ unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> 
 
             fighter.clear_lua_stack();
             fighter.push_lua_stack(&mut L2CValue::new_int(*FIGHTER_KINETIC_ENERGY_ID_STOP as u64));
-            fighter.push_lua_stack(&mut L2CValue::new_num(special_n_brake_spd_x));
+            fighter.push_lua_stack(&mut L2CValue::new_num(SPECIAL_LW_BRAKE_X));
             fighter.push_lua_stack(&mut L2CValue::new_num(0.0));
             sv_kinetic_energy::set_brake(fighter.lua_state_agent);
 

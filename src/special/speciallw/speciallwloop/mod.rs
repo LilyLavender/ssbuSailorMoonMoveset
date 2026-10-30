@@ -52,7 +52,7 @@ unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCo
     let is_off_button_special = ControlModule::check_button_off(fighter.module_accessor, *CONTROL_PAD_BUTTON_SPECIAL);
     if is_off_button_special {
         let charge_frame = WorkModule::get_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
-        if charge_frame >= 60 {
+        if charge_frame >= SPECIAL_LW_CHARGE_PARALYZE_FRAME {
             fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
         } else {
             fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
@@ -61,7 +61,7 @@ unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCo
     }
 
     let charge_frame = WorkModule::get_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
-    if charge_frame >= 180 {
+    if charge_frame >= SPECIAL_LW_CHARGE_FRAME_MAX {
         fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
         return 0.into();
     }

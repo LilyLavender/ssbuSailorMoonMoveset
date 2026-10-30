@@ -21,6 +21,7 @@ use {
     smashline::{*, Priority::*}
 };
 use table_const::*;
+pub use variables::*;
 
 pub static mut FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA : i32 = -1;
 pub static mut WEAPON_KIND_PALUTENA_TIARA : i32 = -1;
@@ -73,20 +74,20 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 
 	param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
 	param_config::disable_villager_pocket(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), unsafe { WEAPON_KIND_PALUTENA_TIARA });
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, 1.138));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, 0.1));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, 1.75));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_accel_mul"), 0, 0.10978));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dash_speed"), 0, 1.865));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_y"), 0, 0.1));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, 1.2));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_x_stable"), 0, 1.1));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("damage_fly_top_air_accel_y"), 0, 0.069552));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dive_speed_y"), 0, 1.78));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_n"), 0, 14.0));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_b"), 0, 12.0));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_hi"), 0, 8.0));
-	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("weight"), 0, 89.0));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, PARAM_WALK_SPEED_MAX));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, PARAM_GROUND_BRAKE));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, PARAM_RUN_SPEED_MAX));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_accel_mul"), 0, PARAM_RUN_ACCEL_MUL));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dash_speed"), 0, PARAM_DASH_SPEED));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_y"), 0, PARAM_AIR_ACCEL_Y));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, PARAM_AIR_SPEED_Y_STABLE));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_x_stable"), 0, PARAM_AIR_SPEED_X_STABLE));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("damage_fly_top_air_accel_y"), 0, PARAM_DAMAGE_FLY_TOP_AIR_ACCEL_Y));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dive_speed_y"), 0, PARAM_DIVE_SPEED_Y));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_n"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_N));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_b"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_B));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_hi"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_HI));
+	param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("weight"), 0, PARAM_WEIGHT));
 
     if lowest_color == -1 {
         return;
@@ -302,6 +303,7 @@ mod smashes;
 mod special;
 mod throws;
 mod frame;
+mod variables;
 
 #[skyline::main(name = "sailor_moon_moveset")]
 pub fn main() {

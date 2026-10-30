@@ -21,14 +21,13 @@ unsafe extern "C" fn palutena_tiara_fly_main(weapon: &mut L2CWeaponCommon) -> L2
     MotionModule::change_motion(weapon.module_accessor, Hash40::new("fly"), 0.0, 1.0, false, 0.0, false, false);
     
     // Set life
-    WorkModule::set_int(weapon.module_accessor, 180, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
-    WorkModule::set_int(weapon.module_accessor, 180, *WEAPON_INSTANCE_WORK_ID_INT_INIT_LIFE);
+    WorkModule::set_int(weapon.module_accessor, TIARA_LIFE, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
+    WorkModule::set_int(weapon.module_accessor, TIARA_LIFE, *WEAPON_INSTANCE_WORK_ID_INT_INIT_LIFE);
     
     // Set speed & accel
     let facing = PostureModule::lr(weapon.module_accessor);
-    let speed_x: f32 = if facing == 1.0 { 2.8 } else { -2.8 };
-    let facing = PostureModule::lr(weapon.module_accessor);
-    let deccel_x: f32 = if facing == 1.0 { -0.05 } else { 0.05 };
+    let speed_x: f32 = if facing == 1.0 { TIARA_SPEED } else { -TIARA_SPEED };
+    let brake_x: f32 = if facing == 1.0 { -TIARA_BRAKE } else { TIARA_BRAKE };
     
     weapon.agent.clear_lua_stack();
     weapon.agent.push_lua_stack(&mut L2CValue::new_int(*WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL as u64));
@@ -38,12 +37,12 @@ unsafe extern "C" fn palutena_tiara_fly_main(weapon: &mut L2CWeaponCommon) -> L2
     
     weapon.agent.clear_lua_stack();
     weapon.agent.push_lua_stack(&mut L2CValue::new_int(*WEAPON_KINETIC_ENERGY_RESERVE_ID_NORMAL as u64));
-    weapon.agent.push_lua_stack(&mut L2CValue::new_num(deccel_x));
+    weapon.agent.push_lua_stack(&mut L2CValue::new_num(brake_x));
     weapon.agent.push_lua_stack(&mut L2CValue::new_num(0.0));
     sv_kinetic_energy::set_accel(weapon.lua_state_agent);
     
     // Set scale
-    PostureModule::set_scale(weapon.module_accessor, 0.8, false);
+    PostureModule::set_scale(weapon.module_accessor, TIARA_SCALE, false);
     
     // Assign substatus
     weapon.global_table[SUB_STATUS].assign(&L2CValue::Ptr(palutena_tiara_fly_substatus as *const () as _));
