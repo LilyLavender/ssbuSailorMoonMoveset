@@ -23,14 +23,13 @@ use {
 use table_const::*;
 pub use variables::*;
 
-pub static mut FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA : i32 = -1;
-pub static mut WEAPON_KIND_PALUTENA_TIARA : i32 = -1;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_DISABLE_AIR_SPECIAL_HI : i32 = 0x200000EB;
 pub const FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_LOOP : i32 = 0x1E4;
 pub const FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END : i32 = 0x1E3;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW : i32 = 0x100000C2;
 pub const FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_TRANS_LOOP : i32 = 0x21000014;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_HI_START_DIR : i32 = 0x100000C4;
+pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_WING_JUMP : i32 = 0x200000EC;
 
 pub static mut MARKED_COLORS: [bool; 256] = [false; 256];
 
@@ -74,7 +73,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     }
 
     param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
-    param_config::disable_villager_pocket(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), unsafe { WEAPON_KIND_PALUTENA_TIARA });
+    param_config::update_int_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_count_max"), 0, PARAM_JUMP_COUNT_MAX));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, PARAM_WALK_SPEED_MAX));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, PARAM_GROUND_BRAKE));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, PARAM_RUN_SPEED_MAX));
@@ -298,6 +297,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     special::install();
     throws::install();
     frame::install();
+    jump::install();
 }
 
 pub unsafe fn is_moon(boma: *mut BattleObjectModuleAccessor) -> bool {
@@ -321,6 +321,7 @@ mod smashes;
 mod special;
 mod throws;
 mod frame;
+mod jump;
 mod variables;
 
 #[skyline::main(name = "sailor_moon_moveset")]
@@ -337,11 +338,5 @@ pub fn main() {
             );
         }
         arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
-    }
-
-    unsafe {
-        let tiara = smashline::clone_weapon("palutena", "tiara", *WEAPON_KIND_LINK_SWORD_BEAM, false);
-        FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA = tiara.generate_id;
-        WEAPON_KIND_PALUTENA_TIARA = tiara.weapon_id;
     }
 }

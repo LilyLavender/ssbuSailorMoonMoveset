@@ -16,9 +16,22 @@ unsafe extern "C" fn palutena_tiara_fly_pre(weapon: &mut L2CWeaponCommon) -> L2C
     0.into()
 }
 
+unsafe fn palutena_tiara_has_reflected(boma: *mut BattleObjectModuleAccessor) -> bool {
+    let module = *((boma as *const u8).add(0x108) as *const *const u8);
+    !module.is_null() && *module.add(0x7d) != 0
+}
+
 unsafe extern "C" fn palutena_tiara_fly_main(weapon: &mut L2CWeaponCommon) -> L2CValue {
     // Change motion
-    MotionModule::change_motion(weapon.module_accessor, Hash40::new("fly"), 0.0, 1.0, false, 0.0, false, false);
+    MotionModule::change_motion(weapon.module_accessor, Hash40::new("shoot"), 0.0, 1.0, false, 0.0, false, false);
+    
+    // ReflectorModule bs
+    VisibilityModule::set_whole(weapon.module_accessor, false);
+    ReflectorModule::set_status(weapon.module_accessor, *WEAPON_PALUTENA_REFLECTIONBOARD_REFLECTOR_KIND_REFLECTOR, smash::app::ShieldStatus(*SHIELD_STATUS_NORMAL), 0);
+    ReflectorModule::set_size(weapon.module_accessor, *WEAPON_PALUTENA_REFLECTIONBOARD_REFLECTOR_KIND_REFLECTOR, TIARA_REFLECT_SIZE, 0);
+    ReflectorModule::set_attack_mul(weapon.module_accessor, TIARA_REFLECT_DAMAGE_MUL, 0);
+    ReflectorModule::set_speed_mul(weapon.module_accessor, TIARA_REFLECT_SPEED_MUL, 0);
+    ReflectorModule::set_life_mul(weapon.module_accessor, TIARA_REFLECT_LIFE_MUL, 0);
     
     // Set life
     WorkModule::set_int(weapon.module_accessor, TIARA_LIFE, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
@@ -52,16 +65,11 @@ unsafe extern "C" fn palutena_tiara_fly_substatus(weapon: &mut L2CWeaponCommon) 
 }
 
 unsafe extern "C" fn palutena_tiara_fly_main_loop(weapon: &mut L2CWeaponCommon) -> L2CValue {
-    // Transition into vanish if life expires
+    // Kill when life expires or touching surface
     let life = WorkModule::get_int(weapon.module_accessor, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
-    if life <= 0 {
-        weapon.change_status(WEAPON_LINK_SWORDBEAM_STATUS_KIND_VANISH.into(), false.into());
-    }
-    
-    // Transition into hit if touching ground*
     let is_touch = GroundModule::is_touch(weapon.module_accessor, *GROUND_TOUCH_FLAG_ALL as u32);
-    if is_touch {
-        weapon.change_status(WEAPON_LINK_SWORDBEAM_STATUS_KIND_HIT.into(), false.into());
+    if life <= 0 || is_touch || palutena_tiara_has_reflected(weapon.module_accessor) {
+        weapon.change_status(WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_BREAK.into(), false.into());
     }
     
     0.into()
@@ -72,9 +80,10 @@ unsafe extern "C" fn palutena_tiara_fly_end(_weapon: &mut L2CWeaponCommon) -> L2
 }
 
 pub fn install() {
-    Agent::new("palutena_tiara")
-        .status(Pre, *WEAPON_LINK_SWORDBEAM_STATUS_KIND_FLY, palutena_tiara_fly_pre)
-        .status(Main, *WEAPON_LINK_SWORDBEAM_STATUS_KIND_FLY, palutena_tiara_fly_main)
-        .status(End, *WEAPON_LINK_SWORDBEAM_STATUS_KIND_FLY, palutena_tiara_fly_end)
+    Agent::new("palutena_reflectionboard")
+        .set_costume(marked_costumes())
+        .status(Pre, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_tiara_fly_pre)
+        .status(Main, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_tiara_fly_main)
+        .status(End, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_tiara_fly_end)
         .install();
 }

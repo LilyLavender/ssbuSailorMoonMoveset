@@ -18,10 +18,14 @@ pub const SPECIAL_LW_CHARGE_FRAME_MAX: i32 = 180;           // Frames of charge 
 pub const SPECIAL_LW_END_MOTION_START_FRAME: f32 = 8.0;     // Frame of release animation to resume from after charging
 
 // Tiara
-pub const TIARA_LIFE: i32 = 180;    // Life
-pub const TIARA_SPEED: f32 = 2.8;   // Initial speed x
-pub const TIARA_BRAKE: f32 = 0.05;  // Horizontal decel for a parabolic path
-pub const TIARA_SCALE: f32 = 0.8;   // Model scale
+pub const TIARA_LIFE: i32 = 180;                // Life
+pub const TIARA_SPEED: f32 = 2.8;               // Initial speed x
+pub const TIARA_BRAKE: f32 = 0.05;              // Horizontal decel for a parabolic path
+pub const TIARA_SCALE: f32 = 0.8;               // Model scale
+pub const TIARA_REFLECT_SIZE: f32 = 3.5;        // Reflector size
+pub const TIARA_REFLECT_DAMAGE_MUL: f32 = 1.2;  // Reflector damage mul
+pub const TIARA_REFLECT_SPEED_MUL: f32 = 0.9;   // Reflector speed mul
+pub const TIARA_REFLECT_LIFE_MUL: f32 = 0.9;    // Reflector life mul
 
 // Params
 pub const PARAM_WALK_SPEED_MAX: f32 = 1.25;
@@ -38,3 +42,4 @@ pub const PARAM_LANDING_ATTACK_AIR_FRAME_N: f32 = 14.0;
 pub const PARAM_LANDING_ATTACK_AIR_FRAME_B: f32 = 12.0;
 pub const PARAM_LANDING_ATTACK_AIR_FRAME_HI: f32 = 8.0;
 pub const PARAM_WEIGHT: f32 = 94.0;
+pub const PARAM_JUMP_COUNT_MAX: i32 = 3;
