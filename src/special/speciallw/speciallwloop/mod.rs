@@ -74,6 +74,7 @@ unsafe extern "C" fn palutena_speciallwloop_exec(fighter: &mut L2CFighterCommon)
         let rot = Vector3f { x: 0.0, y: 0.0, z: 0.0 };
         EffectModule::req_follow(fighter.module_accessor, Hash40::new("sys_smash_flash"), Hash40::new("havel"), &pos, &rot, 0.9, true, 0, 0, 0, 0, 0, false, false);
         SoundModule::play_se(fighter.module_accessor, Hash40::new("se_palutena_special_l01"), true, false, false, false, smash::app::enSEType(0));
+        ControlModule::set_rumble(fighter.module_accessor, Hash40::new("rbkind_smashhold2"), 0, true, *BATTLE_OBJECT_ID_INVALID as u32);
     }
     0.into()
 }
@@ -97,7 +98,7 @@ unsafe extern "C" fn palutena_effect_speciallwloop(agent: &mut L2CAgentBase) {
         macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_wand_light4"), Hash40::new("stick"), 0, 8.65, 0, 0, 0, 0, 1, true);
     }
     loop {
-        wait(agent.lua_state_agent, 15.0);
+        wait(agent.lua_state_agent, 2.0);
         if macros::is_excute(agent) {
             macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("stick"), 0, 8.5, 3, 0, 0, 0, 1, 2, 3, 3, 0, 0, 0, true);
         }
@@ -116,10 +117,6 @@ unsafe extern "C" fn palutena_expression_speciallwloop(agent: &mut L2CAgentBase)
         slope!(agent, *MA_MSC_CMD_SLOPE_SLOPE, *SLOPE_STATUS_L);
         ItemModule::set_have_item_visibility(agent.module_accessor, false, 0);
         ControlModule::set_rumble(agent.module_accessor, Hash40::new("rbkind_smashhold1"), 0, true, *BATTLE_OBJECT_ID_INVALID as u32);
-    }
-    frame(agent.lua_state_agent, 61.0);
-    if macros::is_excute(agent) {
-        ControlModule::set_rumble(agent.module_accessor, Hash40::new("rbkind_smashhold2"), 0, true, *BATTLE_OBJECT_ID_INVALID as u32);
     }
 }
 
