@@ -127,7 +127,7 @@ unsafe extern "C" fn palutena_effect_specialhi(agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn palutena_sound_specialhi(agent: &mut L2CAgentBase) {
-    frame(agent.lua_state_agent, 5.0);
+    frame(agent.lua_state_agent, 17.0);
     if macros::is_excute(agent) {
         macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_smash_s"));
         macros::PLAY_SE(agent, Hash40::new("se_palutena_smash_s01"));
@@ -139,8 +139,9 @@ unsafe extern "C" fn palutena_expression_specialhi(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         ControlModule::set_rumble(agent.module_accessor, Hash40::new("rbkind_nohit_wing"), 0, false, *BATTLE_OBJECT_ID_INVALID as u32);
     }
-    frame(agent.lua_state_agent, 12.0);
+    frame(agent.lua_state_agent, 20.0);
     if macros::is_excute(agent) {
+        macros::QUAKE(agent, *CAMERA_QUAKE_KIND_S);
         macros::RUMBLE_HIT(agent, Hash40::new("rbkind_attackm"), 0);
     }
 }

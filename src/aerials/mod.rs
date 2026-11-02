@@ -47,12 +47,10 @@ unsafe extern "C" fn palutena_game_attackairn(agent: &mut L2CAgentBase) {
 }
 
 unsafe extern "C" fn palutena_effect_attackairn(agent: &mut L2CAgentBase) {
-    if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
-        frame(agent.lua_state_agent, 8.0);
-        if macros::is_excute(agent) {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.7, 3.5, 125, -85, -90, 1, true);
-            macros::LAST_EFFECT_SET_RATE(agent, 1.3);
-        }
+    frame(agent.lua_state_agent, 8.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.7, 3.5, 125, -85, -90, 1, true);
+        macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
     frame(agent.lua_state_agent, 17.0);
     if macros::is_excute(agent) {
@@ -64,19 +62,35 @@ unsafe extern "C" fn palutena_effect_attackairn(agent: &mut L2CAgentBase) {
         macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.6, 3.1, 85, -110, -70, 1, true);
         macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
-    frame(agent.lua_state_agent, 17.0);
+    frame(agent.lua_state_agent, 35.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.7, 3.5, 140, -110, -95, 1, true);
-        macros::LAST_EFFECT_SET_RATE(agent, 1.3);
-    }
-    frame(agent.lua_state_agent, 24.0);
-    if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.4, 3.1, 100, -120, -90, 1, true);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc"), Hash40::new("top"), 5, 9.5, 5.0, 100, -120, -90, 1.2, true);
         macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
 }
 
-unsafe extern "C" fn palutena_sound_attackairn(_agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_sound_attackairn(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 8.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_attack"));
+    }
+    frame(agent.lua_state_agent, 10.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_swing_s"));
+    }
+    frame(agent.lua_state_agent, 18.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_swing_s"));
+    }
+    frame(agent.lua_state_agent, 26.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_swing_s"));
+    }
+    frame(agent.lua_state_agent, 36.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_swing_m"));
+    }
+}
 
 unsafe extern "C" fn palutena_game_attackairf(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 4.0);
@@ -86,7 +100,7 @@ unsafe extern "C" fn palutena_game_attackairf(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 9.0);
     if macros::is_excute(agent) {
         let deg = smash::app::sv_math::rand(hash40("agent"), ATTACK_AIR_F_ANGLE_MAX - ATTACK_AIR_F_ANGLE_MIN) as u64 + ATTACK_AIR_F_ANGLE_MIN as u64;
-        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 11.0, deg, 80, 0, 30, 6.5, 0.0, 6.9, 9.0, Some(0.0), Some(6.9), Some(15.0), 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 3, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_MAGIC, *ATTACK_REGION_KICK);
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 11.0, deg, 80, 0, 30, 6.5, 0.0, 6.9, 9.0, Some(0.0), Some(6.9), Some(15.0), 1.0, 1.0, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 3, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
     }
     frame(agent.lua_state_agent, 12.0);
     if macros::is_excute(agent) {
@@ -95,6 +109,15 @@ unsafe extern "C" fn palutena_game_attackairf(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 24.0);
     if macros::is_excute(agent) {
         WorkModule::off_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
+    }
+}
+
+unsafe extern "C" fn palutena_effect_attackairf(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 8.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_speedline"), Hash40::new("top"), 0, 8, 4, 0, 0, 0, 0.9, true);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("sys_attack_arc_b"), Hash40::new("top"), 5, 8.5, 9.0, 90, -100, -60, 1.1, true);
+        macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
 }
 
@@ -192,7 +215,38 @@ unsafe extern "C" fn palutena_effect_attackairhi(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn palutena_sound_attackairhi(_agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_game_attackairlw(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 3.0);
+    if macros::is_excute(agent) {
+        WorkModule::on_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
+    }
+    frame(agent.lua_state_agent, 8.0);
+    if macros::is_excute(agent) {
+        JostleModule::set_status(agent.module_accessor, false);
+    }
+    frame(agent.lua_state_agent, 10.0);
+    if macros::is_excute(agent) {
+        macros::ATTACK(agent, 0, 0, Hash40::new("top"), 11.0, 270, 100, 0, 20, 4.2, 0.0, -3.7, 0.5, Some(0.0), Some(-5.0), Some(0.5), 1.5, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_POS, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_A, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
+        macros::ATTACK(agent, 1, 0, Hash40::new("top"), 11.0, 55, 100, 0, 30, 6.3, 0.0, -5.0, 1.5, Some(0.0), Some(-5.0), Some(-0.5), 1.5, 1.0, *ATTACK_SETOFF_KIND_OFF, *ATTACK_LR_CHECK_B, false, 0, 0.0, 0, false, false, false, false, true, *COLLISION_SITUATION_MASK_G, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_KICK);
+    }
+    frame(agent.lua_state_agent, 12.0);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+        JostleModule::set_status(agent.module_accessor, true);
+    }
+    frame(agent.lua_state_agent, 48.0);
+    if macros::is_excute(agent) {
+        WorkModule::off_flag(agent.module_accessor, *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
+    }
+}
+
+unsafe extern "C" fn palutena_sound_attackairhi(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 5.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_attack"));
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_swing_m"));
+    }
+}
 
 pub fn install() {
     Agent::new("palutena")
@@ -201,6 +255,7 @@ pub fn install() {
         .effect_acmd("effect_attackairn", palutena_effect_attackairn, Default)
         .sound_acmd("sound_attackairn", palutena_sound_attackairn, Default)
         .game_acmd("game_attackairf", palutena_game_attackairf, Default)
+        .effect_acmd("effect_attackairf", palutena_effect_attackairf, Default)
         .game_acmd("game_attackairb", palutena_game_attackairb, Default)
         .effect_acmd("effect_attackairb", palutena_effect_attackairb, Default)
         .sound_acmd("sound_attackairb", palutena_sound_attackairb, Default)
@@ -208,5 +263,6 @@ pub fn install() {
         .game_acmd("game_attackairhi", palutena_game_attackairhi, Default)
         .effect_acmd("effect_attackairhi", palutena_effect_attackairhi, Default)
         .sound_acmd("sound_attackairhi", palutena_sound_attackairhi, Default)
+        .game_acmd("game_attackairlw", palutena_game_attackairlw, Default)
         .install();
 }

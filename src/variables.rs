@@ -25,17 +25,17 @@ pub const TIARA_BRAKE: f32 = 0.05;  // Horizontal decel for a parabolic path
 pub const TIARA_SCALE: f32 = 0.8;   // Model scale
 
 // Params
-pub const PARAM_WALK_SPEED_MAX: f32 = 1.138;
+pub const PARAM_WALK_SPEED_MAX: f32 = 1.25;
 pub const PARAM_GROUND_BRAKE: f32 = 0.1;
-pub const PARAM_RUN_SPEED_MAX: f32 = 1.75;
-pub const PARAM_RUN_ACCEL_MUL: f32 = 0.10978;
-pub const PARAM_DASH_SPEED: f32 = 1.865;
+pub const PARAM_RUN_SPEED_MAX: f32 = 1.9;
+pub const PARAM_RUN_ACCEL_MUL: f32 = 0.12;
+pub const PARAM_DASH_SPEED: f32 = 2.0;
 pub const PARAM_AIR_ACCEL_Y: f32 = 0.1;
 pub const PARAM_AIR_SPEED_Y_STABLE: f32 = 1.2;
-pub const PARAM_AIR_SPEED_X_STABLE: f32 = 1.1;
+pub const PARAM_AIR_SPEED_X_STABLE: f32 = 1.2;
 pub const PARAM_DAMAGE_FLY_TOP_AIR_ACCEL_Y: f32 = 0.069552;
 pub const PARAM_DIVE_SPEED_Y: f32 = 1.78;
 pub const PARAM_LANDING_ATTACK_AIR_FRAME_N: f32 = 14.0;
 pub const PARAM_LANDING_ATTACK_AIR_FRAME_B: f32 = 12.0;
 pub const PARAM_LANDING_ATTACK_AIR_FRAME_HI: f32 = 8.0;
-pub const PARAM_WEIGHT: f32 = 89.0;
+pub const PARAM_WEIGHT: f32 = 94.0;

@@ -60,7 +60,13 @@ unsafe extern "C" fn palutena_effect_attacks3(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn palutena_sound_attacks3(_agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_sound_attacks3(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 14.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_attack"));
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_attackhard_s01"));
+    }
+}
 
 unsafe extern "C" fn palutena_game_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 10.0);
@@ -88,7 +94,13 @@ unsafe extern "C" fn palutena_effect_attackhi3(agent: &mut L2CAgentBase) {
     }
 }
 
-unsafe extern "C" fn palutena_sound_attackhi3(_agent: &mut L2CAgentBase) {}
+unsafe extern "C" fn palutena_sound_attackhi3(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 10.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_attack"));
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_attackhard_h01"));
+    }
+}
 
 unsafe extern "C" fn palutena_game_attacklw3(agent: &mut L2CAgentBase) {
     macros::FT_MOTION_RATE(agent, 0.8);

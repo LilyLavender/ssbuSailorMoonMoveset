@@ -126,6 +126,20 @@ unsafe extern "C" fn palutena_game_specialairs(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn palutena_effect_specials(_agent: &mut L2CAgentBase) {}
 
+unsafe extern "C" fn palutena_sound_specials(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 22.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_special_s01"));
+    }
+}
+
+unsafe extern "C" fn palutena_sound_specialairs(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 18.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_special_s01"));
+    }
+}
+
 unsafe extern "C" fn palutena_expression_specials(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         slope!(agent, *MA_MSC_CMD_SLOPE_SLOPE, *SLOPE_STATUS_LR);
@@ -145,6 +159,8 @@ pub fn install() {
         .expression_acmd("expression_specialairs", palutena_expression_specials, Default)
         .effect_acmd("effect_specials", palutena_effect_specials, Default)
         .effect_acmd("effect_specialairs", palutena_effect_specials, Default)
+        .sound_acmd("sound_specials", palutena_sound_specials, Default)
+        .sound_acmd("sound_specialairs", palutena_sound_specialairs, Default)
         .install();
 }
 

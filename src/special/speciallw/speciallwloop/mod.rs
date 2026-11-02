@@ -42,12 +42,7 @@ unsafe extern "C" fn palutena_speciallwloop_main(fighter: &mut L2CFighterCommon)
 unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
     let is_off_button_special = ControlModule::check_button_off(fighter.module_accessor, *CONTROL_PAD_BUTTON_SPECIAL);
     if is_off_button_special {
-        let charge_frame = WorkModule::get_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
-        if charge_frame >= SPECIAL_LW_CHARGE_PARALYZE_FRAME {
-            fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
-        } else {
-            fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
-        }
+        fighter.change_status(FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END.into(), false.into());
         return 0.into();
     }
 
@@ -73,6 +68,13 @@ unsafe extern "C" fn palutena_speciallwloop_main_loop(fighter: &mut L2CFighterCo
 
 unsafe extern "C" fn palutena_speciallwloop_exec(fighter: &mut L2CFighterCommon) -> L2CValue {
     WorkModule::inc_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
+    let charge_frame = WorkModule::get_int(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
+    if charge_frame == SPECIAL_LW_CHARGE_PARALYZE_FRAME {
+        let pos = Vector3f { x: 0.0, y: 6.0, z: 0.0 };
+        let rot = Vector3f { x: 0.0, y: 0.0, z: 0.0 };
+        EffectModule::req_follow(fighter.module_accessor, Hash40::new("sys_smash_flash"), Hash40::new("havel"), &pos, &rot, 0.9, true, 0, 0, 0, 0, 0, false, false);
+        SoundModule::play_se(fighter.module_accessor, Hash40::new("se_palutena_special_l01"), true, false, false, false, smash::app::enSEType(0));
+    }
     0.into()
 }
 
@@ -92,9 +94,14 @@ unsafe extern "C" fn palutena_effect_speciallwloop(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     if macros::is_excute(agent) {
         macros::FOOT_EFFECT(agent, Hash40::new("sys_run_smoke"), Hash40::new("top"), -2, 0, 0, 0, 0, 0, 1, 10, 0, 4, 0, 0, 0, false);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_wand_light4"), Hash40::new("stick"), 0, 8.65, 0, 0, 0, 0, 1, true);
     }
-    wait(agent.lua_state_agent, 5.0);
-    macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("havel"), 0, 6, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0, 0, true);
+    loop {
+        wait(agent.lua_state_agent, 15.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("stick"), 0, 8.5, 3, 0, 0, 0, 1, 2, 3, 3, 0, 0, 0, true);
+        }
+    }
 }
 
 unsafe extern "C" fn palutena_sound_speciallwloop(agent: &mut L2CAgentBase) {

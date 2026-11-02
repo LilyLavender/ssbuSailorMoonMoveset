@@ -68,6 +68,7 @@ unsafe extern "C" fn palutena_speciallw_init(fighter: &mut L2CFighterCommon) -> 
 }
 
 unsafe extern "C" fn palutena_speciallw_main(fighter: &mut L2CFighterCommon) -> L2CValue {
+    WorkModule::set_int(fighter.module_accessor, 0, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
     WorkModule::off_flag(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_CONTINUE_MOT);
     WorkModule::off_flag(fighter.module_accessor, FIGHTER_PALUTENA_STATUS_SPECIAL_LW_FLAG_TRANS_LOOP);
     helper::FUN_71000260f0(fighter);
@@ -183,6 +184,18 @@ unsafe extern "C" fn palutena_effect_speciallw(agent: &mut L2CAgentBase) {
         macros::LANDING_EFFECT(agent, Hash40::new("sys_atk_smoke"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, false);
         macros::LAST_EFFECT_SET_RATE(agent, 0.8);
     }
+    frame(agent.lua_state_agent, 15.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("palutena_wand_light4"), false, false);
+        let charge_frame = WorkModule::get_int(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
+        if charge_frame >= SPECIAL_LW_CHARGE_PARALYZE_FRAME {
+            macros::EFFECT(agent, Hash40::new("sys_smash_flash"), Hash40::new("havel"), 0, 6, 0, 0, 0, 0, 1.2, 0, 0, 0, 0, 0, 0, true);
+            macros::EFFECT_FOLLOW_ALPHA(agent, Hash40::new("palutena_backlight"), Hash40::new("top"), 4, 10, 2, 0, -60, 0, 1, true, 0.7);
+            macros::LAST_EFFECT_SET_RATE(agent, 1.1);
+        } else {
+            macros::EFFECT(agent, Hash40::new("sys_smash_flash"), Hash40::new("havel"), 0, 6, 0, 0, 0, 0, 0.7, 0, 0, 0, 0, 0, 0, true);
+        }
+    }
     frame(agent.lua_state_agent, 17.0);
     if macros::is_excute(agent) {
         macros::AFTER_IMAGE_OFF(agent, 3);
@@ -196,11 +209,16 @@ unsafe extern "C" fn palutena_sound_speciallw(agent: &mut L2CAgentBase) {
     }
     wait(agent.lua_state_agent, 2.0);
     if macros::is_excute(agent) {
-        macros::PLAY_SE(agent, Hash40::new("vc_peach_attack05")); //TODO
+        macros::PLAY_SEQUENCE(agent, Hash40::new("seq_palutena_rnd_special_l01"));
     }
     wait(agent.lua_state_agent, 2.0);
     if macros::is_excute(agent) {
-        macros::PLAY_SE(agent, Hash40::new("se_peach_smash_s01"));
+        let charge_frame = WorkModule::get_int(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_CHARGE_FRAME_SPECIAL_LW);
+        if charge_frame >= SPECIAL_LW_CHARGE_PARALYZE_FRAME {
+            macros::PLAY_SE(agent, Hash40::new("se_palutena_special_l03"));
+        } else {
+            macros::PLAY_SE(agent, Hash40::new("se_palutena_special_l02"));
+        }
     }
 }
 
