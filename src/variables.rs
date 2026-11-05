@@ -16,6 +16,19 @@ pub const SPECIAL_LW_BRAKE_X: f32 = 0.02;                   // Horizontal decel
 pub const SPECIAL_LW_CHARGE_PARALYZE_FRAME: i32 = 60;       // Frames of charge needed to paralyze
 pub const SPECIAL_LW_CHARGE_FRAME_MAX: i32 = 180;           // Frames of charge before the move is automatically released
 pub const SPECIAL_LW_END_MOTION_START_FRAME: f32 = 8.0;     // Frame of release animation to resume from after charging
+pub const SPECIAL_N_WAVE_COUNT: i32 = 6;                    // Number of wave projectiles spawned per neutral b
+pub const SPECIAL_N_AIR_STALL_FRAMES: i32 = 20;             // Frames to stall momentum for
+pub const SPECIAL_N_AIR_FALL_ACCEL: f32 = 0.02;             // Gravity after stalling
+pub const SPECIAL_N_AIR_FALL_SPEED: f32 = 0.5;              // Max fall speed during neutral b
+pub const SPECIAL_N_AIR_BRAKE_X: f32 = 0.1;                 // Horizontal air brake
+pub const SPECIAL_N_WAVE_START_FRAME: f32 = 16.0;           // Frame the first wave spawns
+pub const SPECIAL_N_WAVE_INTERVAL: f32 = 4.0;               // Frames between wave spawns
+pub const SPECIAL_N_WAVE_LIFE: i32 = 44;                    // Life
+pub const SPECIAL_N_WAVE_SPEED: f32 = 1.0;                  // Wave speed
+pub const SPECIAL_N_ORIGIN_HEIGHT: f32 = 14.0;              // Wave spawn point offset y
+pub const SPECIAL_N_WAVE_SCALE_START: f32 = 0.5;            // Wave effect scale at spawn
+pub const SPECIAL_N_WAVE_SCALE_STEP: f32 = 0.03;            // Wave effect scale added per frame
+pub const SPECIAL_N_WAVE_HITBOX_SIZE: f32 = 4.0;            // Hitbox size at size 1.0
 
 // Tiara
 pub const TIARA_LIFE: i32 = 180;                // Life
@@ -26,6 +39,7 @@ pub const TIARA_REFLECT_SIZE: f32 = 3.5;        // Reflector size
 pub const TIARA_REFLECT_DAMAGE_MUL: f32 = 1.2;  // Reflector damage mul
 pub const TIARA_REFLECT_SPEED_MUL: f32 = 0.9;   // Reflector speed mul
 pub const TIARA_REFLECT_LIFE_MUL: f32 = 0.9;    // Reflector life mul
+pub const BARRIER_TYPE_TIARA: i32 = 0;          // Value attached to the barrier article when it's Tiara. 1+ are waves
 
 // Params
 pub const PARAM_WALK_SPEED_MAX: f32 = 1.25;

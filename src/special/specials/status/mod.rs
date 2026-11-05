@@ -112,7 +112,8 @@ unsafe extern "C" fn palutena_game_specials(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 22.0);
     macros::FT_MOTION_RATE(agent, 1.2);
     if macros::is_excute(agent) {
-        if !ArticleModule::is_exist(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD) {
+        if !fly::palutena_tiara_is_exist(agent.module_accessor) {
+            WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
             ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
         }
     }
@@ -122,7 +123,8 @@ unsafe extern "C" fn palutena_game_specialairs(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 18.0);
     macros::FT_MOTION_RATE(agent, 1.2);
     if macros::is_excute(agent) {
-        if !ArticleModule::is_exist(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD) {
+        if !fly::palutena_tiara_is_exist(agent.module_accessor) {
+            WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
             ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
         }
     }
