@@ -6,6 +6,9 @@ unsafe extern "C" fn palutena_game_specialn(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     if macros::is_excute(agent) {
         WorkModule::set_int(agent.module_accessor, 0, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
+    }
+    frame(agent.lua_state_agent, SPECIAL_N_WAVE_START_FRAME - 3.0);
+    if macros::is_excute(agent) {
         // Set origin at beginnning of move so every wave is spawned at the same position
         let origin_x = PostureModule::pos_x(agent.module_accessor);
         let origin_y = PostureModule::pos_y(agent.module_accessor) + SPECIAL_N_ORIGIN_HEIGHT;

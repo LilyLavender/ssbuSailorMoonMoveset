@@ -173,7 +173,7 @@ unsafe extern "C" fn palutena_effect_speciallw(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 11.0);
     if macros::is_excute(agent) {
-        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -6.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
+        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, 0.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
     }
     frame(agent.lua_state_agent, 14.0);
     if macros::is_excute(agent) {

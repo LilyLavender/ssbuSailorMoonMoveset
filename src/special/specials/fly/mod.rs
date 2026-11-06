@@ -31,6 +31,13 @@ unsafe fn palutena_tiara_has_reflected(boma: *mut BattleObjectModuleAccessor) ->
     !module.is_null() && *module.add(0x7d) != 0
 }
 
+unsafe fn palutena_wave_reflector_off(boma: *mut BattleObjectModuleAccessor) {
+    for group in 0..ReflectorModule::get_group_num(boma) as i32 {
+        ReflectorModule::set_status_all(boma, smash::app::ShieldStatus(*SHIELD_STATUS_NONE), group);
+    }
+    ReflectorModule::sleep(boma, true);
+}
+
 unsafe extern "C" fn palutena_barrier_fly_pre(weapon: &mut L2CWeaponCommon) -> L2CValue {
     StatusModule::init_settings(
         weapon.module_accessor,
@@ -67,6 +74,7 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
         WorkModule::set_int(boma, TIARA_LIFE, *WEAPON_INSTANCE_WORK_ID_INT_INIT_LIFE);
 
         // Reflector
+        ReflectorModule::sleep(boma, false);
         ReflectorModule::set_status(boma, *WEAPON_PALUTENA_REFLECTIONBOARD_REFLECTOR_KIND_REFLECTOR, smash::app::ShieldStatus(*SHIELD_STATUS_NORMAL), 0);
         ReflectorModule::set_size(boma, *WEAPON_PALUTENA_REFLECTIONBOARD_REFLECTOR_KIND_REFLECTOR, TIARA_REFLECT_SIZE, 0);
         ReflectorModule::set_attack_mul(boma, TIARA_REFLECT_DAMAGE_MUL, 0);
@@ -81,6 +89,9 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
         let init_life = if role < SPECIAL_N_WAVE_COUNT { SPECIAL_N_WAVE_LIFE } else { SPECIAL_N_WAVE_LIFE + 1 };
         WorkModule::set_int(boma, SPECIAL_N_WAVE_LIFE, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
         WorkModule::set_int(boma, init_life, *WEAPON_INSTANCE_WORK_ID_INT_INIT_LIFE);
+
+        // Disable reflector
+        palutena_wave_reflector_off(boma);
 
         // Summon at origin
         let origin = Vector3f {
@@ -109,8 +120,14 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
 }
 
 unsafe extern "C" fn palutena_barrier_fly_substatus(weapon: &mut L2CWeaponCommon) {
-    // Dec life (both)
     let boma = weapon.module_accessor;
+
+    // Ensure reflector is off for wave
+    if palutena_barrier_is_wave(boma) {
+        palutena_wave_reflector_off(boma);
+    }
+
+    // Dec life (both)
     if StopModule::is_stop(boma) {
         return;
     }

@@ -79,6 +79,9 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
 
     param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
     param_config::update_int_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_count_max"), 0, PARAM_JUMP_COUNT_MAX));
+    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_initial_y"), 0, PARAM_JUMP_INITIAL_Y));
+    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_y"), 0, PARAM_JUMP_Y));
+    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_aerial_y"), 0, PARAM_JUMP_AERIAL_Y));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, PARAM_WALK_SPEED_MAX));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, PARAM_GROUND_BRAKE));
     param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, PARAM_RUN_SPEED_MAX));

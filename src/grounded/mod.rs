@@ -52,7 +52,7 @@ unsafe extern "C" fn palutena_effect_attacks3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 9.0);
     if macros::is_excute(agent) {
         macros::FOOT_EFFECT(agent, Hash40::new("sys_run_smoke"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
-        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -6.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
+        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, 0.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
     }
     frame(agent.lua_state_agent, 25.0);
     if macros::is_excute(agent) {
@@ -91,7 +91,7 @@ unsafe extern "C" fn palutena_game_attackhi3(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn palutena_effect_attackhi3(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 8.0);
     if macros::is_excute(agent) {
-        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -8.8, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
+        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -1.8, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
     }
     frame(agent.lua_state_agent, 21.0);
     if macros::is_excute(agent) {
@@ -128,7 +128,7 @@ unsafe extern "C" fn palutena_effect_attacklw3(agent: &mut L2CAgentBase) {
     }
     frame(agent.lua_state_agent, 13.0);
     if macros::is_excute(agent) {
-        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -7.5, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
+        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -1.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
     }
     frame(agent.lua_state_agent, 21.0);
     if macros::is_excute(agent) {
@@ -159,7 +159,7 @@ unsafe extern "C" fn palutena_game_attackdash(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn palutena_effect_attackdash(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 11.0);
     if macros::is_excute(agent) {
-        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, -6.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
+        macros::AFTER_IMAGE4_ON_arg29(agent, Hash40::new("tex_palutena_wand1"), Hash40::new("tex_palutena_wand2"), 8, Hash40::new("stick"), 0, 0.0, 0, Hash40::new("stick"), 0.0, 8.0, 0.0, true, Hash40::new("null"), Hash40::new("null"), 0, 0, 0, 0, 0, 0, 1, 0, *EFFECT_AXIS_X, 0, *TRAIL_BLEND_ALPHA, 101, *TRAIL_CULL_NONE, 1.2, 0.2);
     }
     frame(agent.lua_state_agent, 13.0);
     if macros::is_excute(agent) {
