@@ -1,113 +1,119 @@
 use super::*;
 
-unsafe extern "C" fn palutena_speciallw_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
+// STATUS
+unsafe extern "C" fn palutena_speciallwend_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
     StatusModule::init_settings(
-        fighter.module_accessor, 
-        smash::app::SituationKind(*SITUATION_KIND_NONE),  
+        fighter.module_accessor,
+        smash::app::SituationKind(*SITUATION_KIND_NONE),
         *FIGHTER_KINETIC_TYPE_UNIQ,
-        GROUND_CORRECT_KIND_KEEP.into(), 
-        smash::app::GroundCliffCheckKind(*GROUND_CLIFF_CHECK_KIND_NONE), 
-        true, 
-        0.into(), 
-        0, 
-        0.into(), 
+        GROUND_CORRECT_KIND_KEEP.into(),
+        smash::app::GroundCliffCheckKind(*GROUND_CLIFF_CHECK_KIND_NONE),
+        true,
+        0.into(),
+        0,
+        0.into(),
         0
     );
     FighterStatusModuleImpl::set_fighter_status_data(
-        fighter.module_accessor, 
-        false, 
-        *FIGHTER_TREADED_KIND_NO_REAC, 
-        false, 
-        false, 
-        false, 
-        (*FIGHTER_LOG_MASK_FLAG_ATTACK_KIND_SPECIAL_LW | *FIGHTER_LOG_MASK_FLAG_ACTION_CATEGORY_ATTACK | *FIGHTER_LOG_MASK_FLAG_ACTION_TRIGGER_ON) as u64, 
-        FIGHTER_STATUS_ATTR_START_TURN.into(), 
-        FIGHTER_POWER_UP_ATTACK_BIT_SPECIAL_LW.into(), 
+        fighter.module_accessor,
+        false,
+        *FIGHTER_TREADED_KIND_NO_REAC,
+        false,
+        false,
+        false,
+        (*FIGHTER_LOG_MASK_FLAG_ATTACK_KIND_SPECIAL_LW | *FIGHTER_LOG_MASK_FLAG_ACTION_CATEGORY_ATTACK) as u64,
+        0,
+        FIGHTER_POWER_UP_ATTACK_BIT_SPECIAL_LW.into(),
         0
     );
     0.into()
 }
 
-unsafe extern "C" fn palutena_speciallw_init(_fighter: &mut L2CFighterCommon) -> L2CValue {
-    return 0.into();
+unsafe extern "C" fn palutena_speciallwend_main(fighter: &mut L2CFighterCommon) -> L2CValue {
+    helper::palutena_heal_motion(fighter, "special_lw_end", "special_air_lw_end", true);
+    fighter.sub_shift_status_main(L2CValue::Ptr(palutena_speciallwend_main_loop as *const () as _))
 }
 
-unsafe extern "C" fn palutena_speciallw_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    helper::FUN_71000260f01(fighter);
-    fighter.sub_shift_status_main(L2CValue::Ptr(palutena_speciallw_main_loop as *const () as _))
-}
-
-unsafe extern "C" fn palutena_speciallw_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let is_end = MotionModule::is_end(fighter.module_accessor);
-    if is_end {
-        let status = if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND { FIGHTER_STATUS_KIND_WAIT } else { FIGHTER_STATUS_KIND_FALL };
+unsafe extern "C" fn palutena_speciallwend_main_loop(fighter: &mut L2CFighterCommon) -> L2CValue {
+    if MotionModule::is_end(fighter.module_accessor) {
+        let status = if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
+            FIGHTER_STATUS_KIND_WAIT
+        } else {
+            FIGHTER_STATUS_KIND_FALL
+        };
         fighter.change_status(status.into(), false.into());
-        return 0.into();
+        return 1.into();
     }
-
-    let is_changing = StatusModule::is_changing(fighter.module_accessor);
-    if !is_changing {
-        if fighter.global_table[PREV_SITUATION_KIND] != *SITUATION_KIND_GROUND {
-            if fighter.global_table[SITUATION_KIND] == *SITUATION_KIND_GROUND {
-                helper::FUN_71000260f01(fighter);
-            }
-        } else {
-            helper::FUN_71000260f01(fighter);
-        }
-    }
-
-    return 0.into();
-}
-
-unsafe extern "C" fn palutena_speciallw_exec(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let situation_prev = WorkModule::get_int(fighter.module_accessor, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
-    let situation = StatusModule::situation_kind(fighter.module_accessor);
-    if situation != situation_prev {
-        let sum_speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
-        let sum_speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_MAIN);
-        if situation != SITUATION_KIND_AIR {
-            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, *ENERGY_STOP_RESET_TYPE_GROUND, 0.0, 0.0, 0.0, 0.0, 0.0);
-
-            sv_kinetic_energy!(set_stable_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
-            
-            KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_STOP);
-            KineticUtility::clear_unable_energy(*FIGHTER_KINETIC_ENERGY_ID_GRAVITY, fighter.module_accessor);
-            WorkModule::set_int(fighter.module_accessor, *SITUATION_KIND_GROUND, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
-        } else {
-            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, *ENERGY_STOP_RESET_TYPE_AIR, sum_speed_x, 0.0, 0.0, 0.0, 0.0);
-            
-            sv_kinetic_energy!(set_accel, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
-
-            sv_kinetic_energy!(set_brake, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, SPECIAL_LW_BRAKE_X, 0.0);
-
-            sv_kinetic_energy!(set_stable_speed, fighter, *FIGHTER_KINETIC_ENERGY_ID_STOP, 0.0, 0.0);
-
-            KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_STOP);
-            sv_kinetic_energy!(reset_energy, fighter, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY, *ENERGY_GRAVITY_RESET_TYPE_GRAVITY, 0.0, sum_speed_y, 0.0, 0.0, 0.0);
-
-            KineticModule::enable_energy(fighter.module_accessor, *FIGHTER_KINETIC_ENERGY_ID_GRAVITY);
-            WorkModule::set_int(fighter.module_accessor, *SITUATION_KIND_AIR, *FIGHTER_PALUTENA_STATUS_SPECIAL_LW_WORK_INT_SITUATION_PREV);
-        }
-    }
-    return 0.into();
-}
-
-unsafe extern "C" fn palutena_speciallw_exit(_fighter: &mut L2CFighterCommon) -> L2CValue {
+    helper::palutena_heal_situation_check(fighter, "special_lw_end", "special_air_lw_end");
     0.into()
 }
 
-unsafe extern "C" fn palutena_speciallw_end(_fighter: &mut L2CFighterCommon) -> L2CValue {
+unsafe extern "C" fn palutena_speciallwend_end(fighter: &mut L2CFighterCommon) -> L2CValue {
+    AttackModule::clear_all(fighter.module_accessor);
+    macros::EFFECT_OFF_KIND(fighter, Hash40::new("palutena_wand_light4"), false, false);
     0.into()
+}
+
+unsafe extern "C" fn blank_status(_fighter: &mut L2CFighterCommon) -> L2CValue {
+    0.into()
+}
+
+// ACMD
+unsafe extern "C" fn palutena_game_speciallwend(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        if WorkModule::is_flag(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_SPECIAL_LW_HEALED) {
+            helper::palutena_heal_pulse(agent);
+        }
+    }
+    wait(agent.lua_state_agent, 2.0);
+    if macros::is_excute(agent) {
+        AttackModule::clear_all(agent.module_accessor);
+    }
+}
+
+unsafe extern "C" fn palutena_effect_speciallwend(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("palutena_wand_light4"), false, false);
+        if WorkModule::is_flag(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_SPECIAL_LW_HEALED) {
+            macros::EFFECT(agent, Hash40::new("sys_flash"), Hash40::new("top"), 0, 9, 0, 0, 0, 0, 1.6, 0, 0, 0, 0, 0, 0, true);
+            macros::EFFECT_FOLLOW_ALPHA(agent, Hash40::new("palutena_backlight"), Hash40::new("top"), 0, 10, 2, 0, 0, 0, 1, true, 0.7);
+        }
+    }
+}
+
+unsafe extern "C" fn palutena_sound_speciallwend(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 1.0);
+    if macros::is_excute(agent) {
+        if WorkModule::is_flag(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_SPECIAL_LW_HEALED) {
+            macros::PLAY_SE(agent, Hash40::new("se_palutena_special_l02"));
+        }
+    }
+}
+
+unsafe extern "C" fn palutena_expression_speciallwend(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        slope!(agent, *MA_MSC_CMD_SLOPE_SLOPE, *SLOPE_STATUS_LR);
+    }
 }
 
 pub fn install() {
     Agent::new("palutena")
         .set_costume(marked_costumes())
-        .status(Pre, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_pre)
-        .status(Init, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_init)
-        .status(Main, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_main)
-        .status(Exec, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_exec)
-        .status(Exit, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_exit)
-        .status(End, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallw_end)
+        .status(Pre, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallwend_pre)
+        .status(Init, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, blank_status)
+        .status(Main, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallwend_main)
+        .status(Exec, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, blank_status)
+        .status(Exit, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, blank_status)
+        .status(End, FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_END, palutena_speciallwend_end)
+        .game_acmd("game_speciallwend", palutena_game_speciallwend, Default)
+        .game_acmd("game_specialairlwend", palutena_game_speciallwend, Default)
+        .effect_acmd("effect_speciallwend", palutena_effect_speciallwend, Default)
+        .effect_acmd("effect_specialairlwend", palutena_effect_speciallwend, Default)
+        .sound_acmd("sound_speciallwend", palutena_sound_speciallwend, Default)
+        .sound_acmd("sound_specialairlwend", palutena_sound_speciallwend, Default)
+        .expression_acmd("expression_speciallwend", palutena_expression_speciallwend, Default)
+        .expression_acmd("expression_specialairlwend", palutena_expression_speciallwend, Default)
         .install();
 }

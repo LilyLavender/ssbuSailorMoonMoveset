@@ -8,6 +8,11 @@ unsafe extern "C" fn palutena_frame(fighter: &mut L2CFighterCommon) {
         WorkModule::off_flag(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_DISABLE_AIR_SPECIAL_HI);
     }
 
+    // Refill down b heal pool on death
+    if [*FIGHTER_STATUS_KIND_REBIRTH, *FIGHTER_STATUS_KIND_DEAD].contains(&status_kind) || !sv_information::is_ready_go() {
+        WorkModule::set_int(fighter.module_accessor, 0, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_LW_HEALED);
+    }
+
     // Summon wings on the third jump
     if WorkModule::is_flag(fighter.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_WING_JUMP)
     && status_kind != *FIGHTER_STATUS_KIND_JUMP_AERIAL {

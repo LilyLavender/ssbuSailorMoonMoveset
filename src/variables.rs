@@ -1,21 +1,7 @@
 use super::*;
 
 // Moon
-pub const SPECIAL_HI_LR_STICK_X: f32 = 0.25;                // Stick x needed to turn around at the start of the move
-pub const SPECIAL_HI_DIR_STICK_X: f32 = 0.5;                // Stick x needed to angle sideways
-pub const SPECIAL_HI_DIR_MUL: f32 = 26.0;                   // Strength of the sideways angle when the stick is held past DIR_STICK_X
-pub const SPECIAL_HI_PASS_MUL: f32 = 0.65;                  // i forgor
-pub const SPECIAL_HI_AIR_ACCEL_Y: f32 = 0.5;                // Gravity applied while rising
-pub const SPECIAL_HI_AIR_START_X_MUL: f32 = 0.66;           // Multiplier on x speed at the start of the aerial version
-pub const SPECIAL_HI_AIR_PASS_MUL: f32 = 0.78;              // i forgor
-pub const SPECIAL_HI_FALL_X_MUL: f32 = 0.4;                 // Multiplier on x speed on fall
-pub const SPECIAL_HI_LANDING_FRAME: i32 = 36;               // Landing lag
-pub const SPECIAL_HI_ANGLE_WINDOW: i32 = 8;                 // Frame window to choose the angle
-pub const SPECIAL_LW_START_SPEED_X_MUL: f32 = 0.8;          // Multiplier on the x speed carried into the move
-pub const SPECIAL_LW_BRAKE_X: f32 = 0.02;                   // Horizontal decel
-pub const SPECIAL_LW_CHARGE_PARALYZE_FRAME: i32 = 60;       // Frames of charge needed to paralyze
-pub const SPECIAL_LW_CHARGE_FRAME_MAX: i32 = 180;           // Frames of charge before the move is automatically released
-pub const SPECIAL_LW_END_MOTION_START_FRAME: f32 = 8.0;     // Frame of release animation to resume from after charging
+// Neutral special
 pub const SPECIAL_N_WAVE_COUNT: i32 = 6;                    // Number of wave projectiles spawned per neutral b
 pub const SPECIAL_N_AIR_STALL_FRAMES: i32 = 14;             // Frames to stall momentum for
 pub const SPECIAL_N_AIR_FALL_ACCEL: f32 = 0.02;             // Gravity after stalling
@@ -29,6 +15,24 @@ pub const SPECIAL_N_ORIGIN_HEIGHT: f32 = 14.0;              // Wave spawn point 
 pub const SPECIAL_N_WAVE_SCALE_START: f32 = 0.5;            // Wave effect scale at spawn
 pub const SPECIAL_N_WAVE_SCALE_STEP: f32 = 0.03;            // Wave effect scale added per frame
 pub const SPECIAL_N_WAVE_HITBOX_SIZE: f32 = 4.0;            // Hitbox size at size 1.0
+// Up special
+pub const SPECIAL_HI_LR_STICK_X: f32 = 0.25;                // Stick x needed to turn around at the start of the move
+pub const SPECIAL_HI_DIR_STICK_X: f32 = 0.5;                // Stick x needed to angle sideways
+pub const SPECIAL_HI_DIR_MUL: f32 = 26.0;                   // Strength of the sideways angle when the stick is held past DIR_STICK_X
+pub const SPECIAL_HI_PASS_MUL: f32 = 0.65;                  // i forgor
+pub const SPECIAL_HI_AIR_ACCEL_Y: f32 = 0.5;                // Gravity applied while rising
+pub const SPECIAL_HI_AIR_START_X_MUL: f32 = 0.66;           // Multiplier on x speed at the start of the aerial version
+pub const SPECIAL_HI_AIR_PASS_MUL: f32 = 0.78;              // i forgor
+pub const SPECIAL_HI_FALL_X_MUL: f32 = 0.4;                 // Multiplier on x speed on fall
+pub const SPECIAL_HI_LANDING_FRAME: i32 = 36;               // Landing lag
+pub const SPECIAL_HI_ANGLE_WINDOW: i32 = 8;                 // Frame window to choose the angle
+// Down special
+pub const SPECIAL_LW_BRAKE_X: f32 = 0.02;                   // Horizontal decel in the air
+pub const SPECIAL_LW_HEAL_AMOUNT: f32 = 0.6;                // Damage healed per heal
+pub const SPECIAL_LW_HEAL_INTERVAL: i32 = 16;               // Frames between each heal
+pub const SPECIAL_LW_HEAL_POOL: f32 = 10.0;                 // Total damage able to be healed per stock
+pub const SPECIAL_LW_AIR_FALL_ACCEL: f32 = 0.02;            // Gravity while healing in the air
+pub const SPECIAL_LW_AIR_FALL_SPEED: f32 = 0.5;             // Max fall speed while healing in the air
 
 // Tiara
 pub const TIARA_LIFE: i32 = 180;                // Life
