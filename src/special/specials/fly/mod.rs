@@ -118,7 +118,7 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
         // Ring effect
         let pos = Vector3f { x: 0.0, y: 0.0, z: 0.0 };
         let rot = Vector3f { x: 0.0, y: 15.0, z: 90.0 };
-        let handle = EffectModule::req_follow(boma, Hash40::new("palutena_moon_wave"), Hash40::new("top"), &pos, &rot, SPECIAL_N_WAVE_SCALE_START, true, 0, 0, 0, 0, 0, false, false) as u32;
+        let handle = EffectModule::req_follow(boma, Hash40::new("moon_wave"), Hash40::new("top"), &pos, &rot, SPECIAL_N_WAVE_SCALE_START, true, 0, 0, 0, 0, 0, false, false) as u32;
         WorkModule::set_float(boma, f32::from_bits(handle), *WEAPON_PALUTENA_REFLECTIONBOARD_INSTANCE_WORK_ID_FLOAT_DAMAGE_STORE);
     }
 

@@ -76,10 +76,6 @@ unsafe extern "C" fn palutena_effect_speciallwstart(agent: &mut L2CAgentBase) {
             macros::EFFECT(agent, Hash40::new("sys_flash"), Hash40::new("top"), 0, 9, 0, 0, 0, 0, 1.6, 0, 0, 0, 0, 0, 0, true);
         }
     }
-    frame(agent.lua_state_agent, 4.0);
-    if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_wand_light4"), Hash40::new("stick"), 0, 8.65, 0, 0, 0, 0, 1, true);
-    }
 }
 
 unsafe extern "C" fn palutena_sound_speciallwstart(agent: &mut L2CAgentBase) {

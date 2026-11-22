@@ -155,7 +155,7 @@ unsafe extern "C" fn palutena_effect_attackairb(agent: &mut L2CAgentBase) {
         lua_args!(agent, Hash40::new("sys_attack_speedline"), Hash40::new("top"), 0, 8.5, 0, -10, 180, 0, 1.5, true, 0.658, 0.631, 0.578);
         sv_animcmd::EFFECT_FOLLOW_COLOR(agent.lua_state_agent);
         macros::LAST_EFFECT_SET_RATE(agent, 1.3);
-        macros::EFFECT(agent, Hash40::new("palutena_feather"), Hash40::new("top"), 0, 6, -3, 0, 180, 0, 0.6, 0, 0, 0, 0, 0, 0, true);
+        macros::EFFECT(agent, Hash40::new("moon_feather"), Hash40::new("top"), 0, 6, -3, 0, 180, 0, 0.6, 0, 0, 0, 0, 0, 0, true);
     }
     frame(agent.lua_state_agent, 13.0);
     if macros::is_excute(agent) {
@@ -247,6 +247,29 @@ unsafe extern "C" fn palutena_sound_attackairhi(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn palutena_effect_attackairlw(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 2.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW_NO_STOP(agent, Hash40::new("sys_smash_flash"), Hash40::new("footl"), 4.5, -1.5, -1.5, 0, 0, 0, 1, true);
+    }
+    frame(agent.lua_state_agent, 4.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_DETACH_KIND(agent, Hash40::new("sys_smash_flash"), -1);
+    }
+    frame(agent.lua_state_agent, 8.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("moon_atk_lw_arc"), Hash40::new("top"), -2, 6, 0, -60, 40, -120, 0.95, true);
+    }
+    frame(agent.lua_state_agent, 9.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("moon_twinkle"), Hash40::new("footl"), 1, -1, 0, 0, 0, 0, 1, true);
+    }
+    frame(agent.lua_state_agent, 10.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT(agent, Hash40::new("sys_flash"), Hash40::new("top"), 0.5, -6, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, true);
+    }
+}
+
 pub fn install() {
     Agent::new("palutena")
         .set_costume(marked_costumes())
@@ -263,5 +286,6 @@ pub fn install() {
         .effect_acmd("effect_attackairhi", palutena_effect_attackairhi, Default)
         .sound_acmd("sound_attackairhi", palutena_sound_attackairhi, Default)
         .game_acmd("game_attackairlw", palutena_game_attackairlw, Default)
+        .effect_acmd("effect_attackairlw", palutena_effect_attackairlw, Default)
         .install();
 }

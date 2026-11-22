@@ -308,6 +308,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     frame::install();
     jump::install();
     finalsmash::install();
+    misc::install();
 }
 
 pub unsafe fn is_moon(boma: *mut BattleObjectModuleAccessor) -> bool {
@@ -333,6 +334,7 @@ mod throws;
 mod frame;
 mod jump;
 mod finalsmash;
+mod misc;
 mod variables;
 
 #[skyline::main(name = "sailor_moon_moveset")]

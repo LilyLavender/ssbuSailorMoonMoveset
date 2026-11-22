@@ -1,6 +1,6 @@
 use super::*;
 
-const SCOUT_BEAMS: [&str; 4] = ["palutena_moon_beam_mercury", "palutena_moon_beam_mars", "palutena_moon_beam_jupiter", "palutena_moon_beam_venus"];
+const SCOUT_BEAMS: [&str; 4] = ["moon_beam_mercury", "moon_beam_mars", "moon_beam_jupiter", "moon_beam_venus"];
 const SCOUT_BEAM_ANGLES: [f32; 4] = [135.0, 45.0, 225.0, 315.0];
 const SCOUT_BEAM_STARTS: [f32; 4] = [14.0, 38.0, 62.0, 86.0];
 const SCOUT_BEAM_END: f32 = 219.0;
@@ -41,8 +41,7 @@ unsafe extern "C" fn palutena_blackhole_game_blackhole(agent: &mut L2CAgentBase)
 
 unsafe extern "C" fn palutena_blackhole_effect_blackhole(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
-        macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_final_moon"), Hash40::new("top"), 0, 0, 4, 0, 0, 0, 2.4, true);
-        macros::EFFECT_OFF_KIND(agent, Hash40::new("palutena_final_backlight"), false, false);
+        macros::EFFECT_FOLLOW(agent, Hash40::new("moon_final_moon"), Hash40::new("top"), 0, 0, 4, 0, 0, 0, 2.4, true);
     }
     let mut handles = [0u32; 4];
     for index in 0..4 {
@@ -70,7 +69,7 @@ unsafe extern "C" fn palutena_blackhole_effect_blackhole(agent: &mut L2CAgentBas
     }
     frame(agent.lua_state_agent, 234.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_OFF_KIND(agent, Hash40::new("palutena_final_moon"), false, false);
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("moon_final_moon"), false, false);
     }
 }
 
@@ -187,6 +186,34 @@ unsafe extern "C" fn palutena_finalwait_main_loop(fighter: &mut L2CFighterCommon
     0.into()
 }
 
+unsafe extern "C" fn palutena_effect_final(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        EffectModule::req_screen(agent.module_accessor, Hash40::new("bg_palutena_final"), false, false, false);
+    }
+    if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FLW_POS(agent, Hash40::new("moon_final_ripple"), Hash40::new("footl"), 0, 0, 0, 0, 0, 0, 1, true);
+        }
+    } else {
+        if macros::is_excute(agent) {
+            macros::EFFECT_FLW_POS(agent, Hash40::new("moon_final_ripple"), Hash40::new("footl"), 0, 0, 0, 0, 180, 0, 1, true);
+        }
+    }
+    if macros::is_excute(agent) {
+        macros::EFFECT_FLW_POS(agent, Hash40::new("moon_final_flash"), Hash40::new("footl"), 0, 0, 0, 0, 0, 0, 1, true);
+    }
+    frame(agent.lua_state_agent, 135.0);
+    if macros::is_excute(agent) {
+        macros::EFFECT_FOLLOW(agent, Hash40::new("moon_final_gliderjump"), Hash40::new("waist"), 0, 0, 0, 0, 0, 0, 1.5, false);
+    }
+}
+
+unsafe extern "C" fn palutena_effect_finalbeam(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::EFFECT_OFF_KIND(agent, Hash40::new("moon_final_gliderjump"), false, false);
+    }
+}
+
 pub fn install() {
     Agent::new("palutena_blackhole")
         .set_costume(marked_costumes())
@@ -200,5 +227,9 @@ pub fn install() {
     Agent::new("palutena")
         .set_costume(marked_costumes())
         .status(Main, *FIGHTER_PALUTENA_STATUS_KIND_FINAL_WAIT, palutena_finalwait_main)
+        .effect_acmd("effect_final", palutena_effect_final, Default)
+        .effect_acmd("effect_finalair", palutena_effect_final, Default)
+        .effect_acmd("effect_finalbeam", palutena_effect_finalbeam, Default)
+        .effect_acmd("effect_finalairbeam", palutena_effect_finalbeam, Default)
         .install();
 }

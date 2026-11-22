@@ -140,7 +140,7 @@ unsafe extern "C" fn palutena_game_specialhi(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn palutena_effect_specialhi(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 11.0);
     if macros::is_excute(agent) {
-        macros::EFFECT(agent, Hash40::new("palutena_feather"), Hash40::new("top"), 0, 6, -3, 0, 90, 0, 0.9, 0, 0, 0, 0, 0, 0, true);
+        macros::EFFECT(agent, Hash40::new("moon_feather"), Hash40::new("top"), 0, 6, -3, 0, 90, 0, 0.9, 0, 0, 0, 0, 0, 0, true);
     }
 }
 

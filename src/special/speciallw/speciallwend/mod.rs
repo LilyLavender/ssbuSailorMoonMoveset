@@ -50,7 +50,6 @@ unsafe extern "C" fn palutena_speciallwend_main_loop(fighter: &mut L2CFighterCom
 
 unsafe extern "C" fn palutena_speciallwend_end(fighter: &mut L2CFighterCommon) -> L2CValue {
     AttackModule::clear_all(fighter.module_accessor);
-    macros::EFFECT_OFF_KIND(fighter, Hash40::new("palutena_wand_light4"), false, false);
     0.into()
 }
 
@@ -75,10 +74,8 @@ unsafe extern "C" fn palutena_game_speciallwend(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn palutena_effect_speciallwend(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 1.0);
     if macros::is_excute(agent) {
-        macros::EFFECT_OFF_KIND(agent, Hash40::new("palutena_wand_light4"), false, false);
         if WorkModule::is_flag(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_SPECIAL_LW_HEALED) {
             macros::EFFECT(agent, Hash40::new("sys_flash"), Hash40::new("top"), 0, 9, 0, 0, 0, 0, 1.6, 0, 0, 0, 0, 0, 0, true);
-            macros::EFFECT_FOLLOW_ALPHA(agent, Hash40::new("palutena_backlight"), Hash40::new("top"), 0, 10, 2, 0, 0, 0, 1, true, 0.7);
         }
     }
 }

@@ -27,9 +27,9 @@ unsafe extern "C" fn palutena_barrier_effect_shoot(agent: &mut L2CAgentBase) {
         if fly::get_barrier_type(agent.module_accessor) != BARRIER_TYPE_TIARA { return; }
 
         if get_value_float(agent.lua_state_agent, *SO_VAR_FLOAT_LR) < 0.0 {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_tiara"), Hash40::new("top"), 0, 0, 0, 0, 0, -10, 1, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("moon_tiara"), Hash40::new("top"), 0, 0, 0, 0, 0, -10, 1, true);
         } else {
-            macros::EFFECT_FOLLOW(agent, Hash40::new("palutena_tiara"), Hash40::new("top"), 0, 0, 0, 0, 0, 10, 1, true);
+            macros::EFFECT_FOLLOW(agent, Hash40::new("moon_tiara"), Hash40::new("top"), 0, 0, 0, 0, 0, 10, 1, true);
         }
     }
 }
@@ -41,7 +41,7 @@ unsafe extern "C" fn palutena_barrier_effect_break(agent: &mut L2CAgentBase) {
         // Only spawn effect for Tiara
         if fly::palutena_barrier_is_wave(agent.module_accessor) { return; }
 
-        macros::EFFECT(agent, Hash40::new("palutena_tiara_hit"), Hash40::new("top"), 0, 0, 3, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 0, true);
+        macros::EFFECT(agent, Hash40::new("moon_tiara_hit"), Hash40::new("top"), 0, 0, 3, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 0, true);
         macros::LAST_EFFECT_SET_RATE(agent, 1.3);
     }
 }
