@@ -35,6 +35,7 @@ pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_SPECIAL_N_STALL_DONE : i32 = 0x
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX : i32 = 0x100000C3;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_ORIGIN_X : i32 = 0x100000C6;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_ORIGIN_Y : i32 = 0x100000C7;
+pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_FINAL_TIMER : i32 = 0x100000C8;
 
 pub static mut MARKED_COLORS: [bool; 256] = [false; 256];
 
@@ -306,6 +307,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     throws::install();
     frame::install();
     jump::install();
+    finalsmash::install();
 }
 
 pub unsafe fn is_moon(boma: *mut BattleObjectModuleAccessor) -> bool {
@@ -330,6 +332,7 @@ mod special;
 mod throws;
 mod frame;
 mod jump;
+mod finalsmash;
 mod variables;
 
 #[skyline::main(name = "sailor_moon_moveset")]
@@ -348,5 +351,5 @@ pub fn main() {
         arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
     }
 
-    smashline::update_weapon_count(*FIGHTER_KIND_PALUTENA, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, 1 + SPECIAL_N_WAVE_COUNT);
+    smashline::update_weapon_count(*FIGHTER_KIND_PALUTENA, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, 1 + SPECIAL_N_WAVE_COUNT + 4);
 }

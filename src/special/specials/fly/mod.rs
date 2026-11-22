@@ -67,6 +67,14 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
     let facing = PostureModule::lr(boma);
     let dir = if facing == 1.0 { 1.0 } else { -1.0 };
 
+    // Scout beam
+    if role >= BARRIER_TYPE_SCOUT_BEAM {
+        palutena_wave_reflector_off(boma);
+        finalsmash::scout_beam_handler_init(weapon, (role - BARRIER_TYPE_SCOUT_BEAM) as usize);
+        weapon.global_table[SUB_STATUS].assign(&L2CValue::Ptr(palutena_barrier_fly_substatus as *const () as _));
+        return weapon.fastshift(L2CValue::Ptr(palutena_barrier_fly_main_loop as *const () as _));
+    }
+
     // Handle separation between tiara and wave logic
     if role == BARRIER_TYPE_TIARA { // TIARA
         WorkModule::set_int64(owner_boma, (*boma).battle_object_id as u64, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_TIARA_ID);
@@ -131,6 +139,13 @@ unsafe extern "C" fn palutena_barrier_fly_substatus(weapon: &mut L2CWeaponCommon
     if StopModule::is_stop(boma) {
         return;
     }
+
+    // Scout beam
+    if let Some(index) = finalsmash::scout_beam_handler_index(boma) {
+        finalsmash::scout_beam_handler_update(weapon, index);
+        return;
+    }
+
     WorkModule::dec_int(boma, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
     
     // Change size (wave only)
@@ -147,7 +162,8 @@ unsafe extern "C" fn palutena_barrier_fly_substatus(weapon: &mut L2CWeaponCommon
 unsafe extern "C" fn palutena_barrier_fly_main_loop(weapon: &mut L2CWeaponCommon) -> L2CValue {
     let boma = weapon.module_accessor;
     let life = WorkModule::get_int(boma, *WEAPON_INSTANCE_WORK_ID_INT_LIFE);
-    let is_touch = GroundModule::is_touch(boma, *GROUND_TOUCH_FLAG_ALL as u32);
+    let is_touch = GroundModule::is_touch(boma, *GROUND_TOUCH_FLAG_ALL as u32)
+                && finalsmash::scout_beam_handler_index(boma).is_none();
 
     // Break once reflected (tiara only)
     let reflected = !palutena_barrier_is_wave(boma) && palutena_tiara_has_reflected(boma);

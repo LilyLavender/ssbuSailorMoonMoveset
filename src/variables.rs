@@ -34,6 +34,14 @@ pub const SPECIAL_LW_HEAL_POOL: f32 = 10.0;                 // Total damage able
 pub const SPECIAL_LW_AIR_FALL_ACCEL: f32 = 0.02;            // Gravity while healing in the air
 pub const SPECIAL_LW_AIR_FALL_SPEED: f32 = 0.5;             // Max fall speed while healing in the air
 
+// Final Smash
+pub const FINAL_WAIT_TIME: i32 = 78;                        // Frames between moon appearing and final beam appearing
+pub const FINAL_BG_EXTRA_TIME: i32 = 40;                    // Frames background stays after beam ends
+pub const SCOUT_BEAM_SPIN: f32 = 0.7;                       // Degrees per frame Scout beams rotate
+pub const SCOUT_BEAM_INNER: f32 = 56.0;                     // Distance from moon center Scout beam hitbox starts
+pub const SCOUT_BEAM_LENGTH: f32 = 500.0;                   // Length of Scout beam hitboxes (FROM MOON CENTER)
+pub const SCOUT_BEAM_GROW_TIME: f32 = 60.0;                 // Frames a Scout beam hitbox takes to reach full length
+
 // Tiara
 pub const TIARA_LIFE: i32 = 180;                // Life
 pub const TIARA_SPEED: f32 = 2.8;               // Initial speed x
@@ -44,6 +52,8 @@ pub const TIARA_REFLECT_DAMAGE_MUL: f32 = 1.2;  // Reflector damage mul
 pub const TIARA_REFLECT_SPEED_MUL: f32 = 0.9;   // Reflector speed mul
 pub const TIARA_REFLECT_LIFE_MUL: f32 = 0.9;    // Reflector life mul
 pub const BARRIER_TYPE_TIARA: i32 = 0;          // Value attached to the barrier article when it's Tiara. 1+ are waves
+pub const BARRIER_TYPE_SCOUT_BEAM: i32 = 100;   // Value attached to the barrier article when it's a final smash beam (100-103)
+pub const SCOUT_BEAM_INIT_LIFE: i32 = 9000;     // Init life for a final smash beam (9000-9003)
 
 // Params
 pub const PARAM_WALK_SPEED_MAX: f32 = 1.25;
