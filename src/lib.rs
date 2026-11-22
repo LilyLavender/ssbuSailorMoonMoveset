@@ -211,6 +211,42 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
         ..std::default::Default::default()
     });
 
+    the_csk_collection_api::add_bgm_db_entry_info(&the_csk_collection_api::BgmDatabaseRootEntry {
+        ui_bgm_id: smash::hash40("ui_bgm_z67_f_moon"),
+        clone_from_ui_bgm_id: Some(smash::hash40("ui_bgm_z67_f_palutena")),
+        stream_set_id: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("set_z67_f_moon")),
+        ..std::default::Default::default()
+    });
+    the_csk_collection_api::add_stream_set_entry_info(&the_csk_collection_api::StreamSetEntry {
+        stream_set_id: smash::hash40("set_z67_f_moon"),
+        info0: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("info_z67_f_moon")),
+        ..std::default::Default::default()
+    });
+    the_csk_collection_api::add_assigned_info_entry_info(&the_csk_collection_api::AssignedInfoEntry {
+        info_id: smash::hash40("info_z67_f_moon"),
+        stream_id: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("stream_z67_f_moon")),
+        condition: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("sound_condition_none")),
+        condition_process: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("sound_condition_process_add")),
+        change_fadeout_frame: the_csk_collection_api::IntType::Overwrite(60),
+        menu_change_fadeout_frame: the_csk_collection_api::IntType::Overwrite(60),
+        ..std::default::Default::default()
+    });
+    the_csk_collection_api::add_stream_property_entry_info(&the_csk_collection_api::StreamPropertyEntry {
+        stream_id: smash::hash40("stream_z67_f_moon"),
+        data_name0: the_csk_collection_api::StringType::Overwrite(the_csk_collection_api::CStrCSK::new("z67_f_moon")),
+        ..std::default::Default::default()
+    });
+    the_csk_collection_api::add_new_bgm_property_entry(&smash_bgm_property::BgmPropertyEntry {
+        stream_name: smash_bgm_property::Hash40::new("z67_f_moon"),
+        loop_start_ms: 0,
+        loop_start_sample: 0,
+        loop_end_ms: 0,
+        loop_end_sample: 0,
+        duration_ms: 6130,
+        duration_sample: 294244,
+    });
+    the_csk_collection_api::set_fighter_jingle(smash::hash40("ui_chara_moon"), "z67_f_moon");
+
     the_csk_collection_api::add_chara_layout_db_entry_info(the_csk_collection_api::CharacterLayoutDatabaseEntry {
         ui_layout_id: smash::hash40("ui_chara_moon_00"), 
         ui_chara_id: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("ui_chara_moon")),
