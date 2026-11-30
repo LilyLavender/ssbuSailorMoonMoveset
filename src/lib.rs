@@ -347,6 +347,8 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
         ..std::default::Default::default()
     });
 
+    tips::add_tips();
+
     aerials::install();
     grounded::install();
     smashes::install();
@@ -383,6 +385,7 @@ mod jump;
 mod finalsmash;
 mod misc;
 mod variables;
+mod tips;
 
 #[skyline::main(name = "sailor_moon_moveset")]
 pub fn main() {
