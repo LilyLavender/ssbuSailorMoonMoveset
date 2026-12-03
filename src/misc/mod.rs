@@ -188,6 +188,31 @@ unsafe extern "C" fn palutena_effect_cliffescape(agent: &mut L2CAgentBase) {
     }
 }
 
+unsafe extern "C" fn palutena_effect_wait(_agent: &mut L2CAgentBase) {}
+
+unsafe extern "C" fn palutena_effect_win(_agent: &mut L2CAgentBase) {}
+
+unsafe extern "C" fn palutena_effect_downattackd(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 20.0);
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_whirlwind_r"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
+    }
+}
+
+unsafe extern "C" fn palutena_effect_downattacku(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 20.0);
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_whirlwind_l"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
+    }
+}
+
+unsafe extern "C" fn palutena_effect_slipattack(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 14.0);
+    if macros::is_excute(agent) {
+        macros::LANDING_EFFECT(agent, Hash40::new("sys_whirlwind_r"), Hash40::new("top"), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, false);
+    }
+}
+
 pub fn install() {
     Agent::new("palutena")
         .set_costume(marked_costumes())
@@ -206,5 +231,15 @@ pub fn install() {
         .effect_acmd("effect_escapeairslide", palutena_effect_escapeairslide, Default)
         .effect_acmd("effect_cliffattack", palutena_effect_cliffattack, Default)
         .effect_acmd("effect_cliffescape", palutena_effect_cliffescape, Default)
+        .effect_acmd("effect_wait2", palutena_effect_wait, Default)
+        .effect_acmd("effect_wait3", palutena_effect_wait, Default)
+        .effect_acmd("effect_win1a", palutena_effect_win, Default)
+        .effect_acmd("effect_win1b", palutena_effect_win, Default)
+        .effect_acmd("effect_win2a", palutena_effect_win, Default)
+        .effect_acmd("effect_win2b", palutena_effect_win, Default)
+        .effect_acmd("effect_win3", palutena_effect_win, Default)
+        .effect_acmd("effect_downattackd", palutena_effect_downattackd, Default)
+        .effect_acmd("effect_downattacku", palutena_effect_downattacku, Default)
+        .effect_acmd("effect_slipattack", palutena_effect_slipattack, Default)
         .install();
 }

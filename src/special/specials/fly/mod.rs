@@ -38,6 +38,10 @@ unsafe fn palutena_wave_reflector_off(boma: *mut BattleObjectModuleAccessor) {
     ReflectorModule::sleep(boma, true);
 }
 
+unsafe fn kill_mirror_effect(boma: *mut BattleObjectModuleAccessor) {
+    EffectModule::kill_kind(boma, Hash40::new("palutena_mirror"), false, true);
+}
+
 unsafe extern "C" fn palutena_barrier_fly_pre(weapon: &mut L2CWeaponCommon) -> L2CValue {
     StatusModule::init_settings(
         weapon.module_accessor,
@@ -58,6 +62,7 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
     let boma = weapon.module_accessor;
     let owner_boma = sv_battle_object::module_accessor(WorkModule::get_int(weapon.module_accessor, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER) as u32);
     let role = get_barrier_type(boma);
+    kill_mirror_effect(boma);
 
     // Motion
     MotionModule::change_motion(boma, Hash40::new("shoot"), 0.0, 1.0, false, 0.0, false, false);
@@ -129,6 +134,9 @@ unsafe extern "C" fn palutena_barrier_fly_main(weapon: &mut L2CWeaponCommon) -> 
 
 unsafe extern "C" fn palutena_barrier_fly_substatus(weapon: &mut L2CWeaponCommon) {
     let boma = weapon.module_accessor;
+
+    // Effects
+    kill_mirror_effect(boma);
 
     // Ensure reflector is off for wave
     if palutena_barrier_is_wave(boma) {
