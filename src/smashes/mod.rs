@@ -52,11 +52,15 @@ unsafe extern "C" fn palutena_effect_attackhi4(agent: &mut L2CAgentBase) {
 
 unsafe extern "C" fn palutena_effect_attackhi4charge(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 5.0);
-    if macros::is_excute(agent) {
-        macros::FOOT_EFFECT(agent, Hash40::new("sys_run_smoke"), Hash40::new("top"), 5, 0, 0, 0, 0, 0, 1, 15, 0, 4, 0, 0, 0, false);
+    loop {
+        if macros::is_excute(agent) {
+            macros::FOOT_EFFECT(agent, Hash40::new("sys_run_smoke"), Hash40::new("top"), 5, 0, 0, 0, 0, 0, 1, 15, 0, 4, 0, 0, 0, false);
+        }
+        wait(agent.lua_state_agent, 5.0);
+        if macros::is_excute(agent) {
+            macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("stick"), 0, 8.5, 3, 0, 0, 0, 1, 2, 3, 3, 0, 0, 0, true);
+        }
     }
-    wait(agent.lua_state_agent, 5.0);
-    macros::EFFECT(agent, Hash40::new("sys_smash_flash_s"), Hash40::new("haver"), 0, -0.0, 8, 0, 0, 0, 1, 2, 2, 4, 0, 0, 0, true);
 }
 
 unsafe extern "C" fn palutena_sound_attackhi4(agent: &mut L2CAgentBase) {
