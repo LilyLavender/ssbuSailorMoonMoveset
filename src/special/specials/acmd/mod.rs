@@ -49,8 +49,7 @@ unsafe extern "C" fn palutena_barrier_effect_break(agent: &mut L2CAgentBase) {
 unsafe extern "C" fn palutena_barrier_sound_break(_agent: &mut L2CAgentBase) {}
 
 pub fn install() {
-    Agent::new("palutena_reflectionboard")
-        .set_costume(marked_costumes())
+    Agent::new("moon_reflectionboard")
         .game_acmd("game_shoot", palutena_barrier_game_shoot, Default)
         .effect_acmd("effect_shoot", palutena_barrier_effect_shoot, Default)
         .sound_acmd("sound_shoot", palutena_barrier_sound_shoot, Default)

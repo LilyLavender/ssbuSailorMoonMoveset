@@ -21,8 +21,7 @@ unsafe extern "C" fn palutena_game_jumpaerialback(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .game_acmd("game_jumpaerialfront", palutena_game_jumpaerialfront, Default)
         .game_acmd("game_jumpaerialback", palutena_game_jumpaerialback, Default)
         .install();

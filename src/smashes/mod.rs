@@ -112,8 +112,7 @@ unsafe extern "C" fn palutena_effect_attacklw4(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .game_acmd("game_attackhi4", palutena_game_attackhi4, Default)
         .effect_acmd("effect_attackhi4", palutena_effect_attackhi4, Default)
         .effect_acmd("effect_attackhi4charge", palutena_effect_attackhi4charge, Default)

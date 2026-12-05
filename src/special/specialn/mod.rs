@@ -20,7 +20,9 @@ unsafe extern "C" fn palutena_game_specialn(agent: &mut L2CAgentBase) {
     for _ in 0..SPECIAL_N_WAVE_COUNT {
         if macros::is_excute(agent) {
             WorkModule::inc_int(agent.module_accessor, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
-            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+            if let Some(tiara) = tiara_article_id() {
+                ArticleModule::generate_article(agent.module_accessor, tiara, false, -1);
+            }
         }
         wait(agent.lua_state_agent, SPECIAL_N_WAVE_INTERVAL);
     }
@@ -182,8 +184,7 @@ unsafe extern "C" fn palutena_specialn_end(_fighter: &mut L2CFighterCommon) -> L
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .game_acmd("game_specialn", palutena_game_specialn, Default)
         .effect_acmd("effect_specialn", palutena_effect_specialn, Default)
         .sound_acmd("sound_specialn", palutena_sound_specialn, Default)

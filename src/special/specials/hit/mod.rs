@@ -44,8 +44,7 @@ unsafe extern "C" fn palutena_barrier_break_end(_weapon: &mut L2CWeaponCommon) -
 }
 
 pub fn install() {
-    Agent::new("palutena_reflectionboard")
-        .set_costume(marked_costumes())
+    Agent::new("moon_reflectionboard")
         .status(Pre, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_BREAK, palutena_barrier_break_pre)
         .status(Main, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_BREAK, palutena_barrier_break_main)
         .status(End, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_BREAK, palutena_barrier_break_end)

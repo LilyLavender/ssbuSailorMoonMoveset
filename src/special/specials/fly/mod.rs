@@ -187,8 +187,7 @@ unsafe extern "C" fn palutena_barrier_fly_end(_weapon: &mut L2CWeaponCommon) -> 
 }
 
 pub fn install() {
-    Agent::new("palutena_reflectionboard")
-        .set_costume(marked_costumes())
+    Agent::new("moon_reflectionboard")
         .status(Pre, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_barrier_fly_pre)
         .status(Main, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_barrier_fly_main)
         .status(End, *WEAPON_PALUTENA_REFLECTIONBOARD_STATUS_KIND_SHOOT, palutena_barrier_fly_end)

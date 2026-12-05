@@ -218,8 +218,7 @@ unsafe extern "C" fn palutena_game_specialairhi(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_pre)
         .status(Init, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_init)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_HI, palutena_specialhi_main)

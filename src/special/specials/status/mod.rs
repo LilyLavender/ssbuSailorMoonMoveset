@@ -114,7 +114,9 @@ unsafe extern "C" fn palutena_game_specials(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         if !fly::palutena_tiara_is_exist(agent.module_accessor) {
             WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
-            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+            if let Some(tiara) = tiara_article_id() {
+                ArticleModule::generate_article(agent.module_accessor, tiara, false, -1);
+            }
         }
     }
 }
@@ -125,7 +127,9 @@ unsafe extern "C" fn palutena_game_specialairs(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         if !fly::palutena_tiara_is_exist(agent.module_accessor) {
             WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
-            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+            if let Some(tiara) = tiara_article_id() {
+                ArticleModule::generate_article(agent.module_accessor, tiara, false, -1);
+            }
         }
     }
 }
@@ -154,8 +158,7 @@ unsafe extern "C" fn palutena_expression_specials(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .status(End, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_end)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_pre)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_main)

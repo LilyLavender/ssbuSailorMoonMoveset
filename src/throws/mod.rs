@@ -156,8 +156,7 @@ unsafe extern "C" fn palutena_effect_throwlw(agent: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .game_acmd("game_throwlw", palutena_game_throwlw, Default)
         .effect_acmd("effect_catchattack", palutena_effect_catchattack, Default)
         .effect_acmd("effect_catchwait", palutena_effect_catchwait, Default)

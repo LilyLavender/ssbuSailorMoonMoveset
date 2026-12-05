@@ -27,7 +27,9 @@ unsafe extern "C" fn palutena_blackhole_game_blackhole(agent: &mut L2CAgentBase)
                 if now == SCOUT_BEAM_STARTS[index] {
                     let owner_boma = sv_battle_object::module_accessor(WorkModule::get_int(agent.module_accessor, *WEAPON_INSTANCE_WORK_ID_INT_LINK_OWNER) as u32);
                     WorkModule::set_int(owner_boma, BARRIER_TYPE_SCOUT_BEAM + index as i32, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
-                    ArticleModule::generate_article(owner_boma, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+                    if let Some(tiara) = tiara_article_id() {
+                        ArticleModule::generate_article(owner_boma, tiara, false, -1);
+                    }
                 }
             }
         }
@@ -216,16 +218,15 @@ unsafe extern "C" fn palutena_effect_finalbeam(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena_blackhole")
-        .set_costume(marked_costumes())
-        .game_acmd("game_blackhole", palutena_blackhole_game_blackhole, Default)
-        .effect_acmd("effect_blackhole", palutena_blackhole_effect_blackhole, Default)
+        .game_acmd("game_blackhole_moon", palutena_blackhole_game_blackhole, Default)
+        .effect_acmd("effect_blackhole_moon", palutena_blackhole_effect_blackhole, Default)
         .install();
+
     Agent::new("palutena_beam")
-        .set_costume(marked_costumes())
-        .game_acmd("game_beam", palutena_beam_game_beam, Default)
+        .game_acmd("game_beam_moon", palutena_beam_game_beam, Default)
         .install();
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+
+    Agent::new("moon")
         .status(Main, *FIGHTER_PALUTENA_STATUS_KIND_FINAL_WAIT, palutena_finalwait_main)
         .effect_acmd("effect_final", palutena_effect_final, Default)
         .effect_acmd("effect_finalair", palutena_effect_final, Default)

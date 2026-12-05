@@ -93,8 +93,7 @@ unsafe extern "C" fn palutena_expression_speciallwstart(agent: &mut L2CAgentBase
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_pre)
         .status(Init, *FIGHTER_STATUS_KIND_SPECIAL_LW, blank_status)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_LW, palutena_speciallw_main)

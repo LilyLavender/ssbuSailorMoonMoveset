@@ -33,8 +33,7 @@ unsafe extern "C" fn palutena_frame(fighter: &mut L2CFighterCommon) {
 }
 
 pub fn install() {
-    Agent::new("palutena")
-        .set_costume(marked_costumes())
+    Agent::new("moon")
         .on_line(Main, palutena_frame)
         .install();
 }

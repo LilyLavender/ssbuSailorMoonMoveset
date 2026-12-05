@@ -21,7 +21,11 @@ use {
     smashline::{*, Priority::*}
 };
 use table_const::*;
+use dionysus_api::v2::{fighter, Manifest};
 pub use variables::*;
+
+fighter!(MOON, "moon");
+pub const COSTUMES: u8 = 8;
 
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_FLAG_DISABLE_AIR_SPECIAL_HI : i32 = 0x200000EB;
 pub const FIGHTER_PALUTENA_STATUS_KIND_SPECIAL_LW_LOOP : i32 = 0x1E4;
@@ -37,7 +41,7 @@ pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_ORIGIN_X : i32 = 0x100
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_ORIGIN_Y : i32 = 0x100000C7;
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_FINAL_TIMER : i32 = 0x100000C8;
 
-pub static mut MARKED_COLORS: [bool; 256] = [false; 256];
+pub fn tiara_article_id() -> Option<i32> { MOON.article("reflectionboard").index() }
 
 pub fn check_deps() -> bool {
     let mut passed = true;
@@ -48,6 +52,7 @@ pub fn check_deps() -> bool {
         "rom:/skyline/plugins/libarcropolis.nro",
         "rom:/skyline/plugins/libnro_hook.nro",
         "rom:/skyline/plugins/libsmashline_plugin.nro",
+        "rom:/skyline/plugins/libssbu_dionysus.nro",
     ] {
         if !std::path::Path::new(dep).is_file() {
             println!("{} not found! This installation is incomplete. Please download all dependencies listed in the README file.", dep);
@@ -58,59 +63,39 @@ pub fn check_deps() -> bool {
     passed
 }
 
-extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
-    const FIGHTER_NAME: &str = "palutena";
-    const MARKER_FILE: &str = "moon.marker";
-    let mut lowest_color: i32 = -1;
-    let mut marked_slots: Vec<i32> = vec![];
-    for x in 0..256 {
-        if let Ok(_) = std::fs::read(format!(
-            "mods:/fighter/{}/model/body/c{:02}/{}",
-            FIGHTER_NAME, x, MARKER_FILE
-        )) {
-            unsafe {
-                marked_slots.push(x as _);
-                MARKED_COLORS[x as usize] = true;
-                if lowest_color == -1 {
-                    lowest_color = x as _ ;
-                }
-            }
-        }
-    }
-
-    param_config::disable_kirby_copy(*FIGHTER_KIND_PALUTENA, marked_slots.clone());
-    param_config::update_int_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_count_max"), 0, PARAM_JUMP_COUNT_MAX));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_initial_y"), 0, PARAM_JUMP_INITIAL_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_y"), 0, PARAM_JUMP_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("jump_aerial_y"), 0, PARAM_JUMP_AERIAL_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("walk_speed_max"), 0, PARAM_WALK_SPEED_MAX));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("ground_brake"), 0, PARAM_GROUND_BRAKE));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_speed_max"), 0, PARAM_RUN_SPEED_MAX));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("run_accel_mul"), 0, PARAM_RUN_ACCEL_MUL));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dash_speed"), 0, PARAM_DASH_SPEED));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_accel_y"), 0, PARAM_AIR_ACCEL_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_y_stable"), 0, PARAM_AIR_SPEED_Y_STABLE));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("air_speed_x_stable"), 0, PARAM_AIR_SPEED_X_STABLE));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("damage_fly_top_air_accel_y"), 0, PARAM_DAMAGE_FLY_TOP_AIR_ACCEL_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("dive_speed_y"), 0, PARAM_DIVE_SPEED_Y));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_n"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_N));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_b"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_B));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("landing_attack_air_frame_hi"), 0, PARAM_LANDING_ATTACK_AIR_FRAME_HI));
-    param_config::update_float_2(*FIGHTER_KIND_PALUTENA, marked_slots.clone(), (hash40("weight"), 0, PARAM_WEIGHT));
-
-    if lowest_color == -1 {
+extern "C" fn mods_mounted() {
+    let Some(kind) = MOON.kind().get() else {
         return;
-    }
-
-    let color_num = {
-        unsafe {
-            let mut index = lowest_color;
-            while index < 256 && MARKED_COLORS[index as usize] {
-                index += 1;
-            }
-            index - lowest_color
-        }
     };
+
+    param_config::disable_kirby_copy(kind, vec![-1]);
+    if let Some(tiara) = tiara_article_id() {
+        smashline::update_weapon_count(*FIGHTER_KIND_PALUTENA, tiara, 1 + SPECIAL_N_WAVE_COUNT + 4);
+    }
+    MOON.param("jump_count_max").int(PARAM_JUMP_COUNT_MAX);
+    for (name, value) in [
+        ("jump_initial_y", PARAM_JUMP_INITIAL_Y),
+        ("jump_y", PARAM_JUMP_Y),
+        ("jump_aerial_y", PARAM_JUMP_AERIAL_Y),
+        ("walk_speed_max", PARAM_WALK_SPEED_MAX),
+        ("ground_brake", PARAM_GROUND_BRAKE),
+        ("run_speed_max", PARAM_RUN_SPEED_MAX),
+        ("run_accel_mul", PARAM_RUN_ACCEL_MUL),
+        ("dash_speed", PARAM_DASH_SPEED),
+        ("air_accel_y", PARAM_AIR_ACCEL_Y),
+        ("air_speed_y_stable", PARAM_AIR_SPEED_Y_STABLE),
+        ("air_speed_x_stable", PARAM_AIR_SPEED_X_STABLE),
+        ("damage_fly_top_air_accel_y", PARAM_DAMAGE_FLY_TOP_AIR_ACCEL_Y),
+        ("dive_speed_y", PARAM_DIVE_SPEED_Y),
+        ("landing_attack_air_frame_n", PARAM_LANDING_ATTACK_AIR_FRAME_N),
+        ("landing_attack_air_frame_b", PARAM_LANDING_ATTACK_AIR_FRAME_B),
+        ("landing_attack_air_frame_hi", PARAM_LANDING_ATTACK_AIR_FRAME_HI),
+        ("weight", PARAM_WEIGHT),
+    ] {
+        if !MOON.param(name).set(value as f64) {
+            println!("[sailor_moon_moveset] param {} refused", name);
+        }
+    }
 
     if !the_csk_collection_api::add_narration_characall_entry("vc_narration_characall_moon") {
         println!("[sailor_moon_moveset] Failed to register vc_narration_characall_moon!");
@@ -128,8 +113,9 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     });
     the_csk_collection_api::add_chara_db_entry_info(the_csk_collection_api::CharacterDatabaseEntry {
         ui_chara_id: smash::hash40("ui_chara_moon"), 
-        fighter_kind: the_csk_collection_api::Hash40Type::Overwrite(0x15D6FA9492 /* fighter_kind_palutena */), 
-        fighter_kind_corps: the_csk_collection_api::Hash40Type::Overwrite(0x15D6FA9492 /* fighter_kind_palutena */), 
+        clone_from_ui_chara_id: Some(0x11E1FAA171 /* ui_chara_palutena */),
+        fighter_kind: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("fighter_kind_moon")), 
+        fighter_kind_corps: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("fighter_kind_moon")), 
         ui_series_id: the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("ui_series_sailormoon")), 
         fighter_type: the_csk_collection_api::Hash40Type::Overwrite(0x1353795179 /* fighter_type_normal */), 
         alt_chara_id: the_csk_collection_api::Hash40Type::Overwrite(0x0), 
@@ -161,7 +147,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
         result_pf0: the_csk_collection_api::BoolType::Overwrite(true), 
         result_pf1: the_csk_collection_api::BoolType::Overwrite(true), 
         result_pf2: the_csk_collection_api::BoolType::Overwrite(true), 
-        color_num: the_csk_collection_api::UnsignedByteType::Overwrite(color_num as u8), 
+        color_num: the_csk_collection_api::UnsignedByteType::Overwrite(COSTUMES), 
         extra_hash_maps: the_csk_collection_api::Hash40Map::Overwrite(std::collections::HashMap::from([
                 (0x1337FC912E /* characall_label_c00 */, the_csk_collection_api::Hash40Type::Overwrite(smash::hash40("vc_narration_characall_moon"))), 
                 (0x1340FBA1B8 /* characall_label_c01 */, the_csk_collection_api::Hash40Type::Overwrite(0x0)), 
@@ -206,7 +192,7 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
                 (0x9AA4B79BD /* c05_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
                 (0x99BA36320 /* c06_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
                 (0x93DD46894 /* c07_group */, the_csk_collection_api::UnsignedByteType::Overwrite(0)), 
-                (0x11895f00fc /* color_start_index */, the_csk_collection_api::UnsignedByteType::Overwrite(lowest_color as _)),
+                (0x11895f00fc /* color_start_index */, the_csk_collection_api::UnsignedByteType::Overwrite(0)),
         ])), 
         ..std::default::Default::default()
     });
@@ -360,21 +346,6 @@ extern "C" fn mods_mounted(_ev: arcropolis_api::Event) {
     misc::install();
 }
 
-pub unsafe fn is_moon(boma: *mut BattleObjectModuleAccessor) -> bool {
-    let color = WorkModule::get_int(boma, *FIGHTER_INSTANCE_WORK_ID_INT_COLOR);
-    crate::MARKED_COLORS[color as usize]
-}
-
-pub fn marked_costumes() -> Vec<usize> {
-    let mut slots = Vec::new();
-    for i in 0..256 {
-        if unsafe { MARKED_COLORS[i] } {
-            slots.push(i);
-        }
-    }
-    slots
-}
-
 mod aerials;
 mod grounded;
 mod smashes;
@@ -393,15 +364,18 @@ pub fn main() {
         return;
     }
 
-    unsafe {
-        extern "C" {
-            fn arcrop_register_event_callback(
-                ty: arcropolis_api::Event,
-                callback: arcropolis_api::EventCallbackFn,
-            );
-        }
-        arcrop_register_event_callback(arcropolis_api::Event::ModFilesystemMounted, mods_mounted);
+    let manifest = Manifest::new("moon", "palutena")
+        .costumes(COSTUMES as u32)
+        .own_css()
+        .staffroll()
+        .article("reflectionboard", "palutena/reflectionboard");
+    if let Err(error) = MOON.register(manifest) {
+        println!("[sailor_moon_moveset] Dionysus registration refused: {:?}", error);
+        return;
     }
 
-    smashline::update_weapon_count(*FIGHTER_KIND_PALUTENA, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, 1 + SPECIAL_N_WAVE_COUNT + 4);
+    if let Err(error) = dionysus_api::v2::on_mods_mounted(mods_mounted) {
+        println!("[sailor_moon_moveset] mount event unavailable ({:?}), installing now", error);
+        mods_mounted();
+    }
 }
