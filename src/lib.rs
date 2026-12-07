@@ -42,6 +42,10 @@ pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_ORIGIN_Y : i32 = 0x100
 pub const FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_FINAL_TIMER : i32 = 0x100000C8;
 
 pub fn tiara_article_id() -> Option<i32> { MOON.article("reflectionboard").index() }
+fn tiara_generate_id() -> Option<i32> {
+    let clone = smashline::clone_weapon("palutena", "moon_reflectionboard", *WEAPON_KIND_PALUTENA_REFLECTIONBOARD, false);
+    (MOON.article("reflectionboard").weapon_kind() == Some(clone.weapon_id)).then_some(clone.generate_id)
+}
 
 pub fn check_deps() -> bool {
     let mut passed = true;
@@ -69,7 +73,7 @@ extern "C" fn mods_mounted() {
     };
 
     param_config::disable_kirby_copy(kind, vec![-1]);
-    if let Some(tiara) = tiara_article_id() {
+    if let Some(tiara) = tiara_generate_id() {
         smashline::update_weapon_count(*FIGHTER_KIND_PALUTENA, tiara, 1 + SPECIAL_N_WAVE_COUNT + 4);
     }
     MOON.param("jump_count_max").int(PARAM_JUMP_COUNT_MAX);
@@ -355,6 +359,7 @@ mod frame;
 mod jump;
 mod finalsmash;
 mod misc;
+mod hooks;
 mod variables;
 mod tips;
 
@@ -373,6 +378,7 @@ pub fn main() {
         println!("[sailor_moon_moveset] Dionysus registration refused: {:?}", error);
         return;
     }
+    hooks::install();
 
     if let Err(error) = dionysus_api::v2::on_mods_mounted(mods_mounted) {
         println!("[sailor_moon_moveset] mount event unavailable ({:?}), installing now", error);

@@ -31,14 +31,14 @@ unsafe fn palutena_tiara_has_reflected(boma: *mut BattleObjectModuleAccessor) ->
     !module.is_null() && *module.add(0x7d) != 0
 }
 
-unsafe fn palutena_wave_reflector_off(boma: *mut BattleObjectModuleAccessor) {
+pub unsafe fn palutena_wave_reflector_off(boma: *mut BattleObjectModuleAccessor) {
     for group in 0..ReflectorModule::get_group_num(boma) as i32 {
         ReflectorModule::set_status_all(boma, smash::app::ShieldStatus(*SHIELD_STATUS_NONE), group);
     }
     ReflectorModule::sleep(boma, true);
 }
 
-unsafe fn kill_mirror_effect(boma: *mut BattleObjectModuleAccessor) {
+pub unsafe fn kill_mirror_effect(boma: *mut BattleObjectModuleAccessor) {
     EffectModule::kill_kind(boma, Hash40::new("palutena_mirror"), false, true);
 }
 
