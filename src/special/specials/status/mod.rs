@@ -1,17 +1,11 @@
 use super::*;
 
 // STATUS
-unsafe extern "C" fn palutena_specials_end(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(End, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
+unsafe extern "C" fn palutena_specials_end(_fighter: &mut L2CFighterCommon) -> L2CValue {
     return 0.into();
 }
 
 unsafe extern "C" fn palutena_specials_pre(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Pre, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     StatusModule::init_settings(
         fighter.module_accessor, 
         smash::app::SituationKind(*SITUATION_KIND_NONE),  
@@ -40,9 +34,6 @@ unsafe extern "C" fn palutena_specials_pre(fighter: &mut L2CFighterCommon) -> L2
 }
 
 unsafe extern "C" fn palutena_specials_main(fighter: &mut L2CFighterCommon) -> L2CValue {
-    if !is_moon(fighter.module_accessor) {
-        return smashline::original_status(Main, fighter, *FIGHTER_STATUS_KIND_SPECIAL_S)(fighter);
-    }
     PostureModule::set_stick_lr(fighter.module_accessor, 0.0);
     PostureModule::update_rot_y_lr(fighter.module_accessor);
     fighter.sub_shift_status_main(L2CValue::Ptr(palutena_specials_main_loop as *const () as _))
@@ -54,7 +45,7 @@ unsafe extern "C" fn palutena_specials_main_loop(fighter: &mut L2CFighterCommon)
     if !is_changing {
         let is_end = MotionModule::is_end(fighter.module_accessor);
         if is_end {
-            if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+            if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
                 fighter.change_status(FIGHTER_STATUS_KIND_FALL.into(), false.into());
             } else {
                 fighter.change_status(FIGHTER_STATUS_KIND_WAIT.into(), false.into());
@@ -81,14 +72,14 @@ unsafe extern "C" fn palutena_specials_main_loop(fighter: &mut L2CFighterCommon)
     let motion_air = "special_air_s";
 
     if !is_changing {
-        if fighter.global_table[0x17] != *SITUATION_KIND_GROUND
-        && fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+        if fighter.global_table[PREV_SITUATION_KIND] != *SITUATION_KIND_GROUND
+        && fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
             return 0.into();
         }
     }
 
-    let mut change_mot = "";
-    if fighter.global_table[0x16] != *SITUATION_KIND_GROUND {
+    let change_mot;
+    if fighter.global_table[SITUATION_KIND] != *SITUATION_KIND_GROUND {
         fighter.set_situation(SITUATION_KIND_AIR.into());
         GroundModule::correct(fighter.module_accessor, smash::app::GroundCorrectKind(*GROUND_CORRECT_KIND_AIR));
         KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_AIR_STOP);
@@ -121,7 +112,10 @@ unsafe extern "C" fn palutena_game_specials(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 22.0);
     macros::FT_MOTION_RATE(agent, 1.2);
     if macros::is_excute(agent) {
-        ArticleModule::generate_article(agent.module_accessor, FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA, false, -1);
+        if !fly::palutena_tiara_is_exist(agent.module_accessor) {
+            WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
+            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+        }
     }
 }
 
@@ -129,7 +123,26 @@ unsafe extern "C" fn palutena_game_specialairs(agent: &mut L2CAgentBase) {
     frame(agent.lua_state_agent, 18.0);
     macros::FT_MOTION_RATE(agent, 1.2);
     if macros::is_excute(agent) {
-        ArticleModule::generate_article(agent.module_accessor, FIGHTER_PALUTENA_GENERATE_ARTICLE_TIARA, false, -1);
+        if !fly::palutena_tiara_is_exist(agent.module_accessor) {
+            WorkModule::set_int(agent.module_accessor, BARRIER_TYPE_TIARA, FIGHTER_PALUTENA_INSTANCE_WORK_ID_INT_SPECIAL_N_WAVE_INDEX);
+            ArticleModule::generate_article(agent.module_accessor, *FIGHTER_PALUTENA_GENERATE_ARTICLE_REFLECTIONBOARD, false, -1);
+        }
+    }
+}
+
+unsafe extern "C" fn palutena_effect_specials(_agent: &mut L2CAgentBase) {}
+
+unsafe extern "C" fn palutena_sound_specials(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 22.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_special_s01"));
+    }
+}
+
+unsafe extern "C" fn palutena_sound_specialairs(agent: &mut L2CAgentBase) {
+    frame(agent.lua_state_agent, 18.0);
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_palutena_special_s01"));
     }
 }
 
@@ -142,13 +155,18 @@ unsafe extern "C" fn palutena_expression_specials(agent: &mut L2CAgentBase) {
 
 pub fn install() {
     Agent::new("palutena")
+        .set_costume(marked_costumes())
         .status(End, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_end)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_pre)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_S, palutena_specials_main)
-        .game_acmd("game_specials_moon", palutena_game_specials, Default)
-        .game_acmd("game_specialairs_moon", palutena_game_specialairs, Default)
-        .expression_acmd("expression_specials_moon", palutena_expression_specials, Default)
-        .expression_acmd("expression_specialairs_moon", palutena_expression_specials, Default)
+        .game_acmd("game_specials", palutena_game_specials, Default)
+        .game_acmd("game_specialairs", palutena_game_specialairs, Default)
+        .expression_acmd("expression_specials", palutena_expression_specials, Default)
+        .expression_acmd("expression_specialairs", palutena_expression_specials, Default)
+        .effect_acmd("effect_specials", palutena_effect_specials, Default)
+        .effect_acmd("effect_specialairs", palutena_effect_specials, Default)
+        .sound_acmd("sound_specials", palutena_sound_specials, Default)
+        .sound_acmd("sound_specialairs", palutena_sound_specialairs, Default)
         .install();
 }
 
